@@ -112,6 +112,12 @@ def add_id(ctx: Context):
 
 
 
+def set_max_format(ctx: Context):
+    """Declares the support of the versions after `minecraft` (beet ignores data_pack.max_format when `minecraft` is set)"""
+    ctx.data.max_format = tuple(ctx.meta["airdox_"]["max_format"])
+
+
+
 def minify_functions(ctx: Context):
     for _, function in ctx[Function]:
         text = function.text
