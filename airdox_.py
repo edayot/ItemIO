@@ -94,10 +94,27 @@ execute unless score #{project_id}.{dep_id} load.status matches 1 run tellraw @a
             
 
 
+def remove_test_namespace(ctx: Context):
+    """Removes the namespace of the tests (meta.airdox_.test_namespace) from the release builds (meta.airdox_.release)"""
+    opts = ctx.meta["airdox_"]
+    if not opts.get("release"):
+        return
+    namespace = opts["test_namespace"]
+    if namespace in ctx.data:
+        del ctx.data[namespace]
+
+
+
 def add_id(ctx: Context):
     """Function to add the id to the pack.mcmeta"""
     ctx.assets.extra["pack.mcmeta"].data["id"]=str(ctx.project_id)
     ctx.data.extra["pack.mcmeta"].data["id"]=str(ctx.project_id)
+
+
+
+def set_max_format(ctx: Context):
+    """Declares the support of the versions after `minecraft` (beet ignores data_pack.max_format when `minecraft` is set)"""
+    ctx.data.max_format = tuple(ctx.meta["airdox_"]["max_format"])
 
 
 

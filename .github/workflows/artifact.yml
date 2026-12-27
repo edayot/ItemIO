@@ -31,6 +31,8 @@ jobs:
         run: |
           MC_VERSION=$(uv run python -c 'import yaml; print(yaml.safe_load(open("beet.yaml"))["minecraft"])')
           echo "mc_version=$MC_VERSION" >> "$GITHUB_OUTPUT"
+          LATEST_MC_VERSION=$(uv run python -c 'import yaml; print(yaml.safe_load(open("beet.yaml"))["meta"]["mc_supports"][-1])')
+          echo "latest_mc_version=$LATEST_MC_VERSION" >> "$GITHUB_OUTPUT"
         shell: bash
       - name: Setup OpenGL and Run Tests
         uses: edayot/model_resolver@master
@@ -38,11 +40,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GIT_HASH: ${{ github.sha }}
           MC_VERSION: ${{ steps.get-mc-version.outputs.mc_version }}
+          LATEST_MC_VERSION: ${{ steps.get-mc-version.outputs.latest_mc_version }}
         with:
           commands: |
             uv run beet -s data_pack.name=\"datapack\"
 
             uv run mcward test -p ./build/datapack -v $MC_VERSION --reporter github --coverage --coverage-report lcov:lcov.info
+
+            uv run mcward test -p ./build/datapack -v $LATEST_MC_VERSION --reporter github
 
       
       # Upload build/ datapack.zip, resourcepack.zip, datapack-bundled.zip, resourcepack-bundled.zip
