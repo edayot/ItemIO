@@ -2,6 +2,23 @@
 
 
 
+## v2.0.0 (2026-12-27)
+
+### Features
+
+* feat!: v2 (#35)
+
+Most operations are 2 to 50 times faster than in 1.8.1. Supports Minecraft 26.3, 26.4 and 26.4.1.
+
+BREAKING CHANGE: see the migration guide, https://edayot.github.io/ItemIO/migration/v2.html. The config is read from data.itemio (with a fallback on the previous locations), ioconfig_from_storage is removed, the auto handled containers use the new offer API, and the yellow shulker box loot table is no longer overridden. ([`fd0282b`](https://github.com/edayot/ItemIO/commit/fd0282bdf123cc99b856796a56fdc46a7fa5f6ac))
+
+### Unknown
+
+* pin 3.14 for now ([`eaa3520`](https://github.com/edayot/ItemIO/commit/eaa3520445258e310e44d2b3b55d6d515c848d32))
+
+* remove useless things ([`5b0210a`](https://github.com/edayot/ItemIO/commit/5b0210afbf61aa50b574729c2630ac4eb2115e33))
+
+
 ## v1.8.1 (2026-10-02)
 
 ### Bug fixes
