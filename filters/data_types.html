@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -275,12 +276,17 @@
 Here is the format of a filter (nothing is required) :</p>
 <div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span>
-<span class="w">    </span><span class="nx">ctc</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span>
+<span class="w">    </span><span class="nx">ctc</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">}[]</span>
+<span class="w">    </span><span class="nx">smithed</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]}</span>
 <span class="w">    </span><span class="nx">energy</span><span class="o">:</span><span class="w"> </span><span class="kt">bool</span>
+<span class="w">    </span><span class="nx">merge</span><span class="o">:</span><span class="w"> </span><span class="kt">dict</span>
+<span class="w">    </span><span class="nx">item_predicate</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span>
+<span class="w">    </span><span class="nx">minecraft</span><span class="o">:</span><span class="w"> </span><span class="p">{[</span><span class="nx">item_tag</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="nx">b</span><span class="p">}</span><span class="w"> </span><span class="c1">// deprecated, use item_predicate</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Custom ones are also supported !</p>
+<p>See <a class="reference external" href="https://edayot.github.io/ItemIO/filters/integrated_filters.html">Integrated Filters</a>.
+Custom ones are also supported !</p>
 </section>
 <section id="filters">
 <h2>Filters<a class="headerlink" href="#filters" title="Link to this heading">¶</a></h2>

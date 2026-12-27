@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -284,9 +285,8 @@
 <li><p>Take all network</p></li>
 <li><p>For each network process them :</p>
 <ol class="arabic simple">
-<li><p>All insert servos generate a destination</p></li>
-<li><p>All extract servos process a a number of transfer by them retry limit</p></li>
-<li><p>Clear the destination and restart</p></li>
+<li><p>For each extract servo, the insert servos of the network (that are not in cooldown) are its destinations, nearest first</p></li>
+<li><p>The extract servo makes transfers to its destinations, up to its retry limit (it stops at the first transfer that fails)</p></li>
 </ol>
 </li>
 </ol>

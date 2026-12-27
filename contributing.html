@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="⭐ Featured Datapacks" href="featured.html"><link rel="prev" title="⚙️ Configuration" href="configuration.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="⭐ Featured Datapacks" href="featured.html"><link rel="prev" title="⬆️ Migrating to 2.0.0" href="migration/v2.html">
         <link rel="prefetch" href="_static/banner_docs.png" as="image">
 
     <link rel="shortcut icon" href="_static/pack.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">🔄 Changelog</a></li>
@@ -306,6 +307,8 @@ $<span class="w"> </span>make<span class="w"> </span>livehtml
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h2>
 <p>The tests are run using <a class="reference external" href="https://github.com/mcbookshelf/ward/">ward</a>. It handle tests and coverage.</p>
+<p>Everything used only by the tests (tests, structures, helpers) is in the <code class="docutils literal notranslate"><span class="pre">itemio_test</span></code> namespace,
+which is removed from the release builds (<code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">meta.airdox_.release=true</span></code>, see <code class="docutils literal notranslate"><span class="pre">airdox_.remove_test_namespace</span></code>).</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the tests</span>
 uv<span class="w"> </span>run<span class="w"> </span>beet<span class="w"> </span><span class="nb">test</span>
 
@@ -313,6 +316,25 @@ uv<span class="w"> </span>run<span class="w"> </span>beet<span class="w"> </span
 uv<span class="w"> </span>run<span class="w"> </span>beet<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--coverage<span class="w"> </span>--coverage-report<span class="w"> </span>html
 </pre></div>
 </div>
+</section>
+<section id="benchmarks">
+<h2>Benchmarks<a class="headerlink" href="#benchmarks" title="Link to this heading">¶</a></h2>
+<p>Performance is measured with the <code class="docutils literal notranslate"><span class="pre">/stopwatch</span></code> command, in ward tests that live outside the
+normal test suite (<code class="docutils literal notranslate"><span class="pre">bench/datapack</span></code>, built with <code class="docutils literal notranslate"><span class="pre">beet-bench.yaml</span></code>). Each benchmark runs an
+operation <code class="docutils literal notranslate"><span class="pre">n</span></code> times per round, reports one line per round in the server log, and asserts the
+final state so that a benchmark doing less work fails instead of looking faster.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the benchmarks</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>bench/run.py
+
+<span class="c1"># Compare with a saved run, and save the new one</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>bench/run.py<span class="w"> </span>--compare<span class="w"> </span>baseline-1.8.1<span class="w"> </span>--save<span class="w"> </span>my-change
+
+<span class="c1"># Design prototypes (not part of the comparison)</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>bench/run.py<span class="w"> </span>--selector<span class="w"> </span><span class="s1">'itemio_test:proto/*'</span>
+</pre></div>
+</div>
+<p>Results are stored in <code class="docutils literal notranslate"><span class="pre">bench/results/</span></code>. The stopwatch has a millisecond resolution and the
+run-to-run noise is around ±10 %, so only compare medians and ignore small differences.</p>
 </section>
 </section>
 
@@ -330,14 +352,14 @@ uv<span class="w"> </span>run<span class="w"> </span>beet<span class="w"> </span
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="configuration.html">
+          <a class="prev-page" href="migration/v2.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">⚙️ Configuration</div>
+                <div class="title">⬆️ Migrating to 2.0.0</div>
                 
               </div>
             </a>
@@ -970,6 +992,7 @@ uv<span class="w"> </span>run<span class="w"> </span>beet<span class="w"> </span
 <li><a class="reference internal" href="#datapack">Datapack</a></li>
 <li><a class="reference internal" href="#documentation">Documentation</a></li>
 <li><a class="reference internal" href="#testing">Testing</a></li>
+<li><a class="reference internal" href="#benchmarks">Benchmarks</a></li>
 </ul>
 </li>
 </ul>

@@ -175,7 +175,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -262,7 +263,7 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
@@ -288,7 +289,12 @@
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p>Positions of others containers <code class="docutils literal notranslate"><span class="pre">itemio.transfer.destination</span></code></p></td>
+<tr class="row-odd"><td><p>The destinations (optional, else the destination markers)</p></td>
+<td><p>storage</p></td>
+<td><p>destinations</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+<tr class="row-even"><td><p>Positions of others containers <code class="docutils literal notranslate"><span class="pre">itemio.transfer.destination</span></code></p></td>
 <td><p>Marker entities</p></td>
 <td><p></p></td>
 <td><p></p></td>
@@ -296,12 +302,36 @@
 </tbody>
 </table>
 </div>
-<p>All markers have :</p>
+<p>The destinations are tried nearest first, the item goes to the first one that accepts it.
+A destination at the position of the origin is ignored.</p>
+<section id="storage-itemio-io-destinations">
+<h2><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">itemio:io</span> <span class="pre">destinations</span></code><a class="headerlink" href="#storage-itemio-io-destinations" title="Link to this heading">¶</a></h2>
+<p>A list of destinations, in the order they are tried. It is removed by the call.
+When it is set, the markers are not used (faster : no entity is searched).</p>
+<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">z</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="c1">// the position of the destination</span>
+<span class="w">        </span><span class="c1">// or dx, dy, dz : the position relative to the origin</span>
+<span class="w">        </span><span class="nx">input_side</span><span class="o">:</span><span class="w"> </span><span class="s2">"north"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"south"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"east"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"west"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"top"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"bottom"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"wireless"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">filters</span><span class="o">:</span><span class="w"> </span><span class="kt">Filters</span><span class="p">,</span><span class="w"> </span><span class="c1">// optional, see filters</span>
+<span class="w">        </span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="kt">Item</span><span class="p">[],</span><span class="w"> </span><span class="c1">// optional, a list of exact items (ORed), ignored when filters are set</span>
+<span class="w">        </span><span class="nx">stack_limit</span><span class="o">:</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="c1">// optional, the maximum count inserted</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">(...)</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="destination-markers">
+<h2>Destination markers<a class="headerlink" href="#destination-markers" title="Link to this heading">¶</a></h2>
+<p>All markers <code class="docutils literal notranslate"><span class="pre">&#64;e[tag=itemio.transfer.destination]</span></code> (searched once per call) have :</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.input_side</span></code> : <code class="docutils literal notranslate"><span class="pre">&quot;north&quot;,</span> <span class="pre">&quot;south&quot;,</span> <span class="pre">&quot;east&quot;,</span> <span class="pre">&quot;west&quot;,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">&quot;bottom&quot;,</span> <span class="pre">&quot;wireless&quot;</span></code> (wireless bypass the side check)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.input_side</span></code> (or <code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig.input_side</span></code>) : <code class="docutils literal notranslate"><span class="pre">&quot;north&quot;,</span> <span class="pre">&quot;south&quot;,</span> <span class="pre">&quot;east&quot;,</span> <span class="pre">&quot;west&quot;,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">&quot;bottom&quot;,</span> <span class="pre">&quot;wireless&quot;</span></code> (wireless bypass the side check)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig.filters</span></code> : <a class="reference external" href="https://edayot.github.io/ItemIO/filters/index.html">filters</a></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig.inputs</span></code> : A list of multiple items (NBTMatch ORed)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig.items</span></code> : A list of multiple items (NBTMatch ORed)</p></li>
+<li><p>optionally, the score <code class="docutils literal notranslate"><span class="pre">itemio.servo.stack_limit</span></code> : the maximum count inserted</p></li>
 </ul>
+</section>
 </section>
 <section id="outputs">
 <h1>Outputs<a class="headerlink" href="#outputs" title="Link to this heading">¶</a></h1>
@@ -322,6 +352,18 @@
 </tr>
 </tbody>
 </table>
+</div>
+</section>
+<section id="example">
+<h1>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h1>
+<div class="highlight-mcfunction notranslate"><div class="highlight"><pre><span></span><span class="c1"># moves 4 items from the barrel at ~ ~1 ~ to the container below</span>
+<span class="nb">scoreboard</span><span class="w"> </span><span class="kc">players</span><span class="w"> </span><span class="kc">set</span><span class="w"> </span><span class="vm">#max_output_count</span><span class="w"> </span><span class="kc">itemio.io</span><span class="w"> </span><span class="mf">4</span>
+<span class="nb">data</span><span class="w"> </span><span class="kc">modify</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">output_side</span><span class="w"> </span><span class="kc">set</span><span class="w"> </span><span class="kc">value</span><span class="w"> </span><span class="s2">"bottom"</span>
+<span class="nb">data</span><span class="w"> </span><span class="kc">remove</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">input</span>
+<span class="nb">data</span><span class="w"> </span><span class="kc">remove</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">filters</span>
+<span class="nb">data</span><span class="w"> </span><span class="kc">modify</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">destinations</span><span class="w"> </span><span class="kc">set</span><span class="w"> </span><span class="kc">value</span><span class="w"> </span><span class="p">[{</span><span class="na">dx</span><span class="p">:</span><span class="mf">0</span><span class="p">,</span><span class="na">dy</span><span class="p">:</span><span class="mf">-1</span><span class="p">,</span><span class="na">dz</span><span class="p">:</span><span class="mf">0</span><span class="p">,</span><span class="na">input_side</span><span class="p">:</span><span class="s2">"top"</span><span class="p">}]</span>
+<span class="nb">execute</span><span class="w"> </span><span class="kc">positioned</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="o">~</span><span class="mf">1</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="kc">run</span><span class="nb"> function</span><span class="w"> </span><span class="nf">#itemio:calls/transfer</span>
+</pre></div>
 </div>
 </section>
 
@@ -944,8 +986,30 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Inputs</a><ul>
+<li><a class="reference internal" href="#storage-itemio-io-destinations"><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">itemio:io</span> <span class="pre">destinations</span></code></a></li>
+<li><a class="reference internal" href="#destination-markers">Destination markers</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#outputs">Outputs</a></li>
+<li><a class="reference internal" href="#example">Example</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>

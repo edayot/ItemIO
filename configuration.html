@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="🤝 Contributing" href="contributing.html"><link rel="prev" title="🧩 Function Calls" href="function_calls/index.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="⬆️ Migrating to 2.0.0" href="migration/v2.html"><link rel="prev" title="🧩 Function Calls" href="function_calls/index.html">
         <link rel="prefetch" href="_static/banner_docs.png" as="image">
 
     <link rel="shortcut icon" href="_static/pack.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">🔄 Changelog</a></li>
@@ -273,10 +274,20 @@
 <h2>Maximum network processing per tick<a class="headerlink" href="#maximum-network-processing-per-tick" title="Link to this heading">¶</a></h2>
 <p>The scoreboard <code class="docutils literal notranslate"><span class="pre">#max_network_per_tick</span> <span class="pre">itemio.math</span></code> controls the maximum amount of networks that can work on the same tick (default: 2 | 0 =&gt; disabled).</p>
 <p>This correspond to around 40 different networks working in the same second. Networks are processed in a random order each tick, so if you have more networks than the configured value, so all networks will still be processed at some point™.</p>
+<p>A network is processed at most once per tick.</p>
 </section>
 <section id="maximum-servos-processed-per-tick">
 <h2>Maximum servos processed per tick<a class="headerlink" href="#maximum-servos-processed-per-tick" title="Link to this heading">¶</a></h2>
-<p>The scoreboard <code class="docutils literal notranslate"><span class="pre">#max_servos_per_tick</span> <span class="pre">itemio.math</span></code> controls the maximum amount of servos that can work on the same tick (default: 128 | 0 =&gt; disabled).</p>
+<p>The scoreboard <code class="docutils literal notranslate"><span class="pre">#max_servos_per_tick</span> <span class="pre">itemio.math</span></code> controls the maximum amount of servos that can work on the same tick (default: 128 | 0 =&gt; disabled).
+When the limit is reached, the next networks wait for the next ticks.</p>
+</section>
+<section id="hopper-speed">
+<h2>Hopper speed<a class="headerlink" href="#hopper-speed" title="Link to this heading">¶</a></h2>
+<p>The scoreboard <code class="docutils literal notranslate"><span class="pre">#hopper_speed</span> <span class="pre">itemio.math</span></code> (default: 8) is the number of ticks between two transfers of the hoppers around a custom container with the tag <code class="docutils literal notranslate"><span class="pre">itemio.container.hopper</span></code> (the vanilla hopper cooldown).</p>
+</section>
+<section id="network-queue">
+<h2>Network queue<a class="headerlink" href="#network-queue" title="Link to this heading">¶</a></h2>
+<p>The scoreboard <code class="docutils literal notranslate"><span class="pre">#process_queue</span> <span class="pre">itemio.math</span></code> (default: 20) is the number of ticks between two processing of the same network.</p>
 </section>
 </section>
 
@@ -285,12 +296,12 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="contributing.html">
+          <a class="next-page" href="migration/v2.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">🤝 Contributing</div>
+                <div class="title">⬆️ Migrating to 2.0.0</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -932,6 +943,8 @@
 <li><a class="reference internal" href="#">⚙️ Configuration</a><ul>
 <li><a class="reference internal" href="#maximum-network-processing-per-tick">Maximum network processing per tick</a></li>
 <li><a class="reference internal" href="#maximum-servos-processed-per-tick">Maximum servos processed per tick</a></li>
+<li><a class="reference internal" href="#hopper-speed">Hopper speed</a></li>
+<li><a class="reference internal" href="#network-queue">Network queue</a></li>
 </ul>
 </li>
 </ul>

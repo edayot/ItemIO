@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -275,24 +276,33 @@ To make a container compatible with IO, you need to specify a format that define
 <hr class="docutils" />
 <section id="place-destroy-function-call">
 <h2>Place/destroy function call<a class="headerlink" href="#place-destroy-function-call" title="Link to this heading">¶</a></h2>
-<p>Somes function call must be made when placing or destroying a container.</p>
+<p>Somes function call must be made when placing or destroying a container, as the container entity.</p>
 <ul class="simple">
 <li><p>On place : <code class="code docutils literal highlight highlight-mcfunction"><span class="nb">function</span><span class="w"> </span><span class="nf">#itemio:calls/container/init</span></code></p></li>
-<li><p>On destroy : <code class="code docutils literal highlight highlight-mcfunction"><span class="nb">function</span><span class="w"> </span><span class="nf">#itemio:calls/container/destroy</span></code></p></li>
+<li><p>On destroy : <code class="code docutils literal highlight highlight-mcfunction"><span class="nb">function</span><span class="w"> </span><span class="nf">#itemio:calls/container/destroy</span></code> (before killing the entity)</p></li>
 </ul>
 </section>
-<section id="available-entity">
-<h2>Available Entity<a class="headerlink" href="#available-entity" title="Link to this heading">¶</a></h2>
-<p>Containers as to be configured depending on what entity you use you have to use theses NBT Paths:</p>
+<section id="config-location">
+<h2>Config location<a class="headerlink" href="#config-location" title="Link to this heading">¶</a></h2>
+<p>The config of a container is stored in the <code class="docutils literal notranslate"><span class="pre">data</span></code> field of the entity (every entity has one), at <code class="docutils literal notranslate"><span class="pre">data.itemio</span></code> :</p>
 <ul class="simple">
-<li><p>For makers : <code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig</span></code></p></li>
-<li><p>For item_frames : <code class="docutils literal notranslate"><span class="pre">Item.components.&quot;minecraft:custom_data&quot;.itemio.ioconfig</span></code></p></li>
-<li><p>For armor_stands : <code class="docutils literal notranslate"><span class="pre">equipment.head.components.&quot;minecraft:custom_data&quot;.itemio.ioconfig</span></code></p></li>
-<li><p>For item_display : <code class="docutils literal notranslate"><span class="pre">item.components.&quot;minecraft:custom_data&quot;.itemio.ioconfig</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig</span></code> : the <a class="reference internal" href="#ioconfig-data-structure">IOConfig</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data.itemio.nbt_items_path</span></code> : see <a class="reference internal" href="#itemio-container-nbt-items"><code class="docutils literal notranslate"><span class="pre">itemio.container.nbt_items</span></code></a></p></li>
 </ul>
 <div class="note admonition">
 <p class="admonition-title">Note</p>
-<p>All theses entity must have the <code class="docutils literal notranslate"><span class="pre">itemio.container</span></code> tag to be considered as a container.</p>
+<p>All theses entity must have the <code class="docutils literal notranslate"><span class="pre">itemio.container</span></code> tag to be considered as a container.
+The supported entities are markers, item frames, armor stands and item displays.</p>
+</div>
+<div class="seealso admonition">
+<p class="admonition-title">Legacy locations (before 2.0.0)</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig</span></code> doesn’t exist, the config is read from the item of the entity :</p>
+<ul class="simple">
+<li><p>For item_frames : <code class="docutils literal notranslate"><span class="pre">Item.components.&quot;minecraft:custom_data&quot;.itemio</span></code></p></li>
+<li><p>For armor_stands : <code class="docutils literal notranslate"><span class="pre">equipment.head.components.&quot;minecraft:custom_data&quot;.itemio</span></code></p></li>
+<li><p>For item_display : <code class="docutils literal notranslate"><span class="pre">item.components.&quot;minecraft:custom_data&quot;.itemio</span></code></p></li>
+</ul>
+<p>These locations are slower to read (the entity is read twice), prefer <code class="docutils literal notranslate"><span class="pre">data.itemio</span></code>.</p>
 </div>
 </section>
 <section id="tags">
@@ -300,7 +310,8 @@ To make a container compatible with IO, you need to specify a format that define
 <p>Theses tags are used to specify simple behaviour of the container.</p>
 <section id="itemio-container-nope">
 <h3><code class="docutils literal notranslate"><span class="pre">itemio.container.nope</span></code><a class="headerlink" href="#itemio-container-nope" title="Link to this heading">¶</a></h3>
-<p>If you are using a container as a custom block but without the posibility of input/output items you can add the tag.</p>
+<p>If you are using a container as a custom block but without the posibility of input/output items you can add the tag.
+Nothing can be inserted or extracted, even if the block is a vanilla container.</p>
 </section>
 <section id="itemio-container-hopper">
 <h3><code class="docutils literal notranslate"><span class="pre">itemio.container.hopper</span></code><a class="headerlink" href="#itemio-container-hopper" title="Link to this heading">¶</a></h3>
@@ -316,12 +327,13 @@ To make a container compatible with IO, you need to specify a format that define
 <p>Tags here require an advanced understanding of ItemIO internal behaviour.</p>
 <section id="itemio-container-auto-handled-io">
 <h3><code class="docutils literal notranslate"><span class="pre">itemio.container.auto_handled_io</span></code><a class="headerlink" href="#itemio-container-auto-handled-io" title="Link to this heading">¶</a></h3>
-<p>If you want to handle the input/output of the container by yourself (see SimpleDrawer)</p>
+<p>The container handles its inputs and outputs itself (see <a class="reference internal" href="#auto-handled-io">Auto handled IO</a>).</p>
 </section>
 <section id="itemio-container-hopper-protection-offset">
 <h3><code class="docutils literal notranslate"><span class="pre">itemio.container.hopper_protection_{offset}</span></code><a class="headerlink" href="#itemio-container-hopper-protection-offset" title="Link to this heading">¶</a></h3>
 <p>By default, ItemIO disable all hoppers around the container
 You can add theses tags to disable the hopper protection</p>
+<p>These tags are read when the container is initialised : add them before <code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">#itemio:calls/container/init</span></code>.</p>
 <section id="example">
 <h4>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -331,15 +343,11 @@ You can add theses tags to disable the hopper protection</p>
 <p><code class="docutils literal notranslate"><span class="pre">offset</span></code> must be between 1 and 20</p>
 </section>
 </section>
-<section id="itemio-container-ioconfig-from-storage">
-<h3><code class="docutils literal notranslate"><span class="pre">itemio.container.ioconfig_from_storage</span></code> :<a class="headerlink" href="#itemio-container-ioconfig-from-storage" title="Link to this heading">¶</a></h3>
-<p>Specify that the container will use a storage based ioconfig. Use the itemio.ioconfig_from_storage NBT path to specify the storage.</p>
-</section>
 <section id="itemio-container-nbt-items">
 <h3><code class="docutils literal notranslate"><span class="pre">itemio.container.nbt_items</span></code><a class="headerlink" href="#itemio-container-nbt-items" title="Link to this heading">¶</a></h3>
 <p>This tag specify the stored location of the items in the container.
 (default is in the container block)</p>
-<p>The NBT path is stored in <code class="docutils literal notranslate"><span class="pre">itemio.nbt_items_path</span></code></p>
+<p>The NBT path is stored in <code class="docutils literal notranslate"><span class="pre">data.itemio.nbt_items_path</span></code></p>
 <section id="id1">
 <h4>Example<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -377,6 +385,7 @@ You can add theses tags to disable the hopper protection</p>
 <span class="p">]</span>
 </pre></div>
 </div>
+<p>The slots are tried in the order of the list.</p>
 <div class="seealso admonition">
 <p class="admonition-title">Full specification</p>
 <p><a class="reference external" href="https://edayot.github.io/ItemIO/filters/index.html">https://edayot.github.io/ItemIO/filters/index.html</a></p>
@@ -385,6 +394,165 @@ You can add theses tags to disable the hopper protection</p>
 <p class="admonition-title">Ignored items</p>
 <p>All items matching <code class="docutils literal notranslate"><span class="pre">&lt;item&gt;.components.&quot;minecraft:custom_data&quot;.itemio.gui:</span> <span class="pre">1b</span></code>, will be ignored by ItemIO.</p>
 </div>
+</section>
+<section id="auto-handled-io">
+<h2>Auto handled IO<a class="headerlink" href="#auto-handled-io" title="Link to this heading">¶</a></h2>
+<p>With the <code class="docutils literal notranslate"><span class="pre">itemio.container.auto_handled_io</span></code> tag, the container stores its items itself (in a storage, in the data of an entity…),
+and ItemIO calls two function tags, executed as the container entity, at the center of the block.</p>
+<section id="itemio-event-auto-handled-input">
+<h3><code class="docutils literal notranslate"><span class="pre">#itemio:event/auto_handled_input</span></code><a class="headerlink" href="#itemio-event-auto-handled-input" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input Name</p></th>
+<th class="head"><p>Input Type</p></th>
+<th class="head"><p>Input Source</p></th>
+<th class="head"><p>Input Objective/Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The item to insert</p></td>
+<td><p>storage</p></td>
+<td><p>input</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+<tr class="row-odd"><td><p>The input side</p></td>
+<td><p>storage</p></td>
+<td><p>input_side</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output Name</p></th>
+<th class="head"><p>Output Type</p></th>
+<th class="head"><p>Output Source</p></th>
+<th class="head"><p>Output Objective/Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The count accepted by the container (0 before the call)</p></td>
+<td><p>score</p></td>
+<td><p>#count_to_remove</p></td>
+<td><p>itemio.io</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ItemIO computes everything else (<code class="docutils literal notranslate"><span class="pre">#success_input</span></code>, <code class="docutils literal notranslate"><span class="pre">itemio:io</span> <span class="pre">output</span></code>), and puts the servos in cooldown when nothing is accepted.</p>
+<div class="highlight-mcfunction notranslate"><div class="highlight"><pre><span></span><span class="c1"># example:auto_handled_input (in #itemio:event/auto_handled_input)</span>
+<span class="nb">execute</span><span class="w"> </span>
+<span class="w">    </span><span class="kc">if</span><span class="w"> </span><span class="kc">entity</span><span class="w"> </span><span class="nv">@s</span><span class="p">[</span><span class="na">tag</span><span class="p">=</span><span class="nt">example.my_block</span><span class="p">]</span>
+<span class="w">    </span><span class="kc">if</span><span class="w"> </span><span class="kc">data</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">input</span><span class="p">{</span><span class="na">id</span><span class="p">:</span><span class="s2">"minecraft:stone"</span><span class="p">}</span>
+<span class="w">    </span><span class="kc">run</span><span class="nb"> function</span><span class="w"> </span><span class="nf">example:my_block/input</span><span class="err">:</span>
+<span class="w">        </span><span class="c1"># accepts everything</span>
+<span class="w">        </span><span class="kc">execute</span><span class="w"> </span><span class="kc">store</span><span class="w"> </span><span class="kc">result</span><span class="w"> </span><span class="kc">score</span><span class="w"> </span><span class="vm">#count</span><span class="w"> </span><span class="kc">example.math</span><span class="w"> </span><span class="kc">run</span><span class="nb"> data</span><span class="w"> </span><span class="kc">get</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">input.count</span>
+<span class="w">        </span><span class="c1"># (...) add #count stone to the container</span>
+<span class="w">        </span><span class="kc">scoreboard</span><span class="w"> </span><span class="kc">players</span><span class="w"> </span><span class="kc">operation</span><span class="w"> </span><span class="vm">#count_to_remove</span><span class="w"> </span><span class="kc">itemio.io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="vm">#count</span><span class="w"> </span><span class="kc">example.math</span>
+</pre></div>
+</div>
+</section>
+<section id="itemio-event-auto-handled-output">
+<h3><code class="docutils literal notranslate"><span class="pre">#itemio:event/auto_handled_output</span></code><a class="headerlink" href="#itemio-event-auto-handled-output" title="Link to this heading">¶</a></h3>
+<p>The container offers its stacks with <code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">#itemio:calls/offer</span></code>, until one is taken.
+ItemIO checks the filters, the exact item and the max count of the output call, and moves the item to its destination during a transfer.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input Name (read only)</p></th>
+<th class="head"><p>Input Type</p></th>
+<th class="head"><p>Input Source</p></th>
+<th class="head"><p>Input Objective/Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The filters of the output call</p></td>
+<td><p>storage</p></td>
+<td><p>filters</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+<tr class="row-odd"><td><p>The exact item of the output call</p></td>
+<td><p>storage</p></td>
+<td><p>input</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+<tr class="row-even"><td><p>The output side</p></td>
+<td><p>storage</p></td>
+<td><p>output_side</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+<tr class="row-odd"><td><p>The maximum count</p></td>
+<td><p>score</p></td>
+<td><p>#max_output_count</p></td>
+<td><p>itemio.io</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">#itemio:calls/offer</span></code> :</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input Name</p></th>
+<th class="head"><p>Input Type</p></th>
+<th class="head"><p>Input Source</p></th>
+<th class="head"><p>Input Objective/Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The offered item, with the count available</p></td>
+<td><p>storage</p></td>
+<td><p>offer</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output Name</p></th>
+<th class="head"><p>Output Type</p></th>
+<th class="head"><p>Output Source</p></th>
+<th class="head"><p>Output Objective/Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Success : 1 if the item is taken, stop offering</p></td>
+<td><p>score</p></td>
+<td><p>#success_output</p></td>
+<td><p>itemio.io</p></td>
+</tr>
+<tr class="row-odd"><td><p>The count to remove from the container</p></td>
+<td><p>score</p></td>
+<td><p>#count_to_remove</p></td>
+<td><p>itemio.io</p></td>
+</tr>
+<tr class="row-even"><td><p>The item taken</p></td>
+<td><p>storage</p></td>
+<td><p>output</p></td>
+<td><p>itemio:io</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-mcfunction notranslate"><div class="highlight"><pre><span></span><span class="c1"># example:auto_handled_output (in #itemio:event/auto_handled_output)</span>
+<span class="nb">execute</span><span class="w"> </span>
+<span class="w">    </span><span class="kc">if</span><span class="w"> </span><span class="kc">entity</span><span class="w"> </span><span class="nv">@s</span><span class="p">[</span><span class="na">tag</span><span class="p">=</span><span class="nt">example.my_block</span><span class="p">]</span>
+<span class="w">    </span><span class="kc">run</span><span class="nb"> function</span><span class="w"> </span><span class="nf">example:my_block/output</span><span class="err">:</span>
+<span class="w">        </span><span class="kc">data</span><span class="w"> </span><span class="kc">modify</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">offer</span><span class="w"> </span><span class="kc">set</span><span class="w"> </span><span class="kc">value</span><span class="w"> </span><span class="p">{</span><span class="na">id</span><span class="p">:</span><span class="s2">"minecraft:stone"</span><span class="p">}</span>
+<span class="w">        </span><span class="kc">execute</span><span class="w"> </span><span class="kc">store</span><span class="w"> </span><span class="kc">result</span><span class="w"> </span><span class="kc">storage</span><span class="w"> </span><span class="nf">itemio:io</span><span class="w"> </span><span class="kc">offer.count</span><span class="w"> </span><span class="kc">int</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="kc">run</span><span class="nb"> scoreboard</span><span class="w"> </span><span class="kc">players</span><span class="w"> </span><span class="kc">get</span><span class="w"> </span><span class="nv">@s</span><span class="w"> </span><span class="kc">example.stone_count</span>
+<span class="w">        </span><span class="kc">function</span><span class="w"> </span><span class="nf">#itemio:calls/offer</span>
+<span class="w">        </span><span class="kc">execute</span><span class="w"> </span>
+<span class="w">            </span><span class="kc">if</span><span class="w"> </span><span class="kc">score</span><span class="w"> </span><span class="vm">#success_output</span><span class="w"> </span><span class="kc">itemio.io</span><span class="w"> </span><span class="kc">matches</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span>
+<span class="w">            </span><span class="kc">run</span><span class="nb"> scoreboard</span><span class="w"> </span><span class="kc">players</span><span class="w"> </span><span class="kc">operation</span><span class="w"> </span><span class="nv">@s</span><span class="w"> </span><span class="kc">example.stone_count</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="vm">#count_to_remove</span><span class="w"> </span><span class="kc">itemio.io</span>
+<span class="w">        </span><span class="c1"># else, offer the next stack (...)</span>
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 
@@ -1039,7 +1207,7 @@ You can add theses tags to disable the hopper protection</p>
             <ul>
 <li><a class="reference internal" href="#">📦 Containers</a><ul>
 <li><a class="reference internal" href="#place-destroy-function-call">Place/destroy function call</a></li>
-<li><a class="reference internal" href="#available-entity">Available Entity</a></li>
+<li><a class="reference internal" href="#config-location">Config location</a></li>
 <li><a class="reference internal" href="#tags">Tags</a><ul>
 <li><a class="reference internal" href="#itemio-container-nope"><code class="docutils literal notranslate"><span class="pre">itemio.container.nope</span></code></a></li>
 <li><a class="reference internal" href="#itemio-container-hopper"><code class="docutils literal notranslate"><span class="pre">itemio.container.hopper</span></code></a></li>
@@ -1052,7 +1220,6 @@ You can add theses tags to disable the hopper protection</p>
 <li><a class="reference internal" href="#example">Example</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#itemio-container-ioconfig-from-storage"><code class="docutils literal notranslate"><span class="pre">itemio.container.ioconfig_from_storage</span></code> :</a></li>
 <li><a class="reference internal" href="#itemio-container-nbt-items"><code class="docutils literal notranslate"><span class="pre">itemio.container.nbt_items</span></code></a><ul>
 <li><a class="reference internal" href="#id1">Example</a></li>
 <li><a class="reference internal" href="#additional-tags">Additional tags</a></li>
@@ -1061,6 +1228,11 @@ You can add theses tags to disable the hopper protection</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#ioconfig-data-structure">IOConfig Data Structure</a></li>
+<li><a class="reference internal" href="#auto-handled-io">Auto handled IO</a><ul>
+<li><a class="reference internal" href="#itemio-event-auto-handled-input"><code class="docutils literal notranslate"><span class="pre">#itemio:event/auto_handled_input</span></code></a></li>
+<li><a class="reference internal" href="#itemio-event-auto-handled-output"><code class="docutils literal notranslate"><span class="pre">#itemio:event/auto_handled_output</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

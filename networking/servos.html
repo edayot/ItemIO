@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -297,7 +298,13 @@
 </section>
 <section id="nbt-handling">
 <h2>NBT handling<a class="headerlink" href="#nbt-handling" title="Link to this heading">¶</a></h2>
-<p>Servos has their own filters config <code class="docutils literal notranslate"><span class="pre">&#64;s</span> <span class="pre">Item.components.&quot;minecraft:custom_data&quot;.itemio.ioconfig.filters</span></code>.</p>
+<p>Servos has their own config <code class="docutils literal notranslate"><span class="pre">&#64;s</span> <span class="pre">data.itemio.ioconfig</span></code> :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">filters</span></code> : the filters of the moved items</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">items</span></code> : a list of exact items (ORed), ignored when filters are set</p></li>
+</ul>
+<p>When <code class="docutils literal notranslate"><span class="pre">data.itemio.ioconfig</span></code> doesn’t exist, the config is read from <code class="docutils literal notranslate"><span class="pre">&#64;s</span> <span class="pre">Item.components.&quot;minecraft:custom_data&quot;.itemio.ioconfig</span></code> (where it was stored before 2.0.0).</p>
+<p>ItemIO stores in <code class="docutils literal notranslate"><span class="pre">data.itemio.target</span></code> the block of the servo and its side, computed by <code class="docutils literal notranslate"><span class="pre">#itemio:calls/servos/init</span></code>.</p>
 <div class="seealso admonition">
 <p class="admonition-title">Full specification</p>
 <p><a class="reference external" href="https://edayot.github.io/ItemIO/filters/index.html">https://edayot.github.io/ItemIO/filters/index.html</a></p>
@@ -307,7 +314,7 @@
 <h2>Scores<a class="headerlink" href="#scores" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">itemio.servo.stack_limit</span></code> : Define the number of items that can be process (range 0…64)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">itemio.servo.retry_limit</span></code> : Define how many times tranfer are call when process</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">itemio.servo.retry_limit</span></code> : Define how many times tranfer are call when process (the servo stops at the first transfer that fails)</p></li>
 </ul>
 </section>
 <hr class="docutils" />

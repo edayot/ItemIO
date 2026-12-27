@@ -216,6 +216,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../function_calls/index.html">🧩 Function Calls</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">⚙️ Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/v2.html">⬆️ Migrating to 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contributing.html">🤝 Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../featured.html">⭐ Featured Datapacks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog.html">🔄 Changelog</a></li>
@@ -309,6 +310,15 @@
 </pre></div>
 </div>
 <p>Here it will check if the item is a drawer from <a class="reference external" href="https://githuc.com/edayot/SimpleDrawer">SimpleDrawer</a> (the legacy and 1.20 one).</p>
+<p>An entry without <code class="docutils literal notranslate"><span class="pre">id</span></code> matches every item of its source :</p>
+<div class="highlight-SNBT notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="na">ctc</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="na">from</span><span class="p">:</span><span class="s2">"airdox_:simpledrawer"</span><span class="p">},</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Here it will check if the item is any item from SimpleDrawer.</p>
 </section>
 </section>
 <section id="smithed-id-smithed-convention">
@@ -341,12 +351,12 @@
 <h3>Example :<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <div class="highlight-SNBT notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="na">merge</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="na">display</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="na">components</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s2">"minecraft:custom_data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="na">energy</span><span class="p">:</span><span class="w"> </span><span class="p">{}}}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>This filter will check if the item as a display tag.</p>
+<p>This filter will check if the item as an energy custom data.</p>
 <div class="note admonition">
 <p class="admonition-title">Note</p>
 <p>This filter will not work with list, in the merge process there are replaced.</p>
@@ -355,6 +365,11 @@
 </section>
 <section id="minecraft-tags">
 <h2>Minecraft Tags<a class="headerlink" href="#minecraft-tags" title="Link to this heading">¶</a></h2>
+<div class="warning admonition">
+<p class="admonition-title">Deprecated</p>
+<p>This filter is slow (every tag of the game is tested), use an <a class="reference internal" href="#items-predicate">item predicate</a> instead :
+<code class="docutils literal notranslate"><span class="pre">{item_predicate:</span> <span class="pre">&quot;#minecraft:bookshelf_books&quot;}</span></code></p>
+</div>
 <p>All the minecraft tags are available as filters.</p>
 <p>The full list is available <a class="reference external" href="https://github.com/misode/mcmeta/tree/registries/tag/item">here</a></p>
 <section id="id5">
@@ -372,7 +387,6 @@
 <section id="items-predicate">
 <h2>Items predicate<a class="headerlink" href="#items-predicate" title="Link to this heading">¶</a></h2>
 <p>A filter that check if the item match a predicate.</p>
-<p>It’s only a 24w12a+ feature.</p>
 <section id="id6">
 <h3>Format :<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -381,7 +395,15 @@
 </pre></div>
 </div>
 <p>In implementation, this use this command :</p>
-<div class="highlight-mcfunction notranslate"><div class="highlight"><pre><span></span><span class="nb">execute</span><span class="w"> </span><span class="kc">if</span><span class="w"> </span><span class="kc">items</span><span class="w"> </span><span class="kc">entity</span><span class="w"> </span><span class="nv">@s</span><span class="w"> </span><span class="kc">weapon</span><span class="w"> </span><span class="o">&lt;</span><span class="kc">item_predicate</span><span class="o">&gt;</span><span class="w"> </span><span class="kc">run</span><span class="w"> </span><span class="l">..</span><span class="o">.</span>
+<div class="highlight-mcfunction notranslate"><div class="highlight"><pre><span></span><span class="nb">execute</span><span class="w"> </span><span class="kc">if</span><span class="w"> </span><span class="kc">items</span><span class="w"> </span><span class="kc">entity</span><span class="w"> </span><span class="nv">@s</span><span class="w"> </span><span class="kc">contents</span><span class="w"> </span><span class="o">&lt;</span><span class="kc">item_predicate</span><span class="o">&gt;</span><span class="w"> </span><span class="kc">run</span><span class="w"> </span><span class="l">..</span><span class="o">.</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>Example :<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<div class="highlight-SNBT notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="na">item_predicate</span><span class="p">:</span><span class="w"> </span><span class="s2">"#minecraft:bookshelf_books"</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -1065,6 +1087,7 @@
 </li>
 <li><a class="reference internal" href="#items-predicate">Items predicate</a><ul>
 <li><a class="reference internal" href="#id6">Format :</a></li>
+<li><a class="reference internal" href="#id7">Example :</a></li>
 </ul>
 </li>
 </ul>
