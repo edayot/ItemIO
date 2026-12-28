@@ -62,7 +62,6 @@ features = [
   "content.code.copy",
   "content.tabs.link",
   "navigation.indexes",
-  "navigation.sections",
   "navigation.top",
   "search.highlight",
 ]
