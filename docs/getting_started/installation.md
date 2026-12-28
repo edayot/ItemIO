@@ -38,7 +38,7 @@ tag @s add convention.debug
 reload
 ```
 
-After about a second, the chat shows `[Loaded ItemIO 2.0.1]` with your version. Before this message, the functions of
+After about a second, the chat shows `[Loaded ItemIO <version>]` with your version. Before this message, the functions of
 ItemIO do nothing.
 
 ## Next step

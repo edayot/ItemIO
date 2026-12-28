@@ -28,10 +28,6 @@ Call `#!mcfunction function #itemio:calls/servos/destroy` as the item frame, the
 | `itemio.servo.stack_limit` | The maximum number of items per transfer, up to 64. |
 | `itemio.servo.retry_limit` | The maximum number of transfers each time the network is processed. The servo stops at the first transfer that fails. Only used by extract servos. |
 
-!!! warning "Always set `stack_limit`"
-    In ItemIO 2.0.0 and 2.0.1, a servo without this score has a limit of 0. The network then moves nothing to custom containers, and
-    one item at a time to vanilla ones.
-
 The limit of both servos applies: when one allows 16 items and the other 4, a transfer moves 4 items.
 
 ## Configuration
