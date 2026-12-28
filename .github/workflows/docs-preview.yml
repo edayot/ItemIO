@@ -1,0 +1,85 @@
+# Publishes the docs of each pull request on https://edayot.github.io/ItemIO/pr-preview/pr-<number>/
+#
+# The workflows of a pull request from a fork can't write to the repository. This one runs from master with
+# a write token, so it must never check out or run the code of the pull request: it only copies the site
+# built by docs.yml.
+name: Docs preview
+on:
+  workflow_run:
+    workflows: [Docs]
+    types: [completed]
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_run'
+      && github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pages: read
+      pull-requests: write
+    concurrency:
+      group: docs-preview-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    steps:
+      # The number comes from GitHub, not from the artifact: the pull request controls its content.
+      # Nothing is deployed if the pull request was closed or updated since the build.
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$HEAD" \
+            | jq -r --arg sha "$HEAD_SHA" '[.[] | select(.head.sha == $sha)][0].number // empty')
+          echo "Pull request: ${number:-none}"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      # Of the base repository: the deployment needs a git repository
+      - uses: actions/checkout@v7
+        if: steps.pr.outputs.number
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v8
+        if: steps.pr.outputs.number
+        with:
+          name: docs
+          path: site
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        if: steps.pr.outputs.number
+        with:
+          action: deploy
+          source-dir: site
+          pr-number: ${{ steps.pr.outputs.number }}
+          deploy-commit-message: "docs: preview of #${{ steps.pr.outputs.number }}"
+          wait-for-pages-deployment: true
+          qr-code: false
+
+  remove:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: docs-preview-${{ github.event.pull_request.head.repo.id }}-${{ github.event.pull_request.head.ref }}
+      cancel-in-progress: false
+    steps:
+      # Of the base repository, see above
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          action: remove
+          remove-commit-message: "docs: remove the preview of #${{ github.event.number }}"
+          qr-code: false
