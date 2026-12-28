@@ -36,13 +36,13 @@ ItemIO calls `#itemio:event/auto_handled_output` when an item is about to be ext
 `#!mcfunction function #itemio:calls/offer`, until one is taken.
 
 <figure markdown="span">
-  ![A drawer with stone and diamonds, linked to a barrel by cables, and a diamond above the cables](../assets/renders/auto_handled_output.png){ width="480" }
-  <figcaption markdown="span">The network only accepts diamonds: the stone is refused, the diamond is taken.</figcaption>
+  ![A drawer with stone and diamonds, linked by cables to a drawer with diamonds](../assets/renders/auto_handled_output.png){ width="520" }
+  <figcaption markdown="span">The drawer on the right only accepts diamonds: the stone is refused, the diamonds are taken.</figcaption>
 </figure>
 
-In this example, the drawer is an auto handled container with two stacks:
+In this example, the drawer on the left is an auto handled container with two stacks:
 
-1. The servo wants an item: ItemIO calls `#itemio:event/auto_handled_output` as the drawer.
+1. The servo wants an item: ItemIO calls `#itemio:event/auto_handled_output` as this drawer.
 2. The drawer offers its stone with `#itemio:calls/offer`. It is refused: `#success_output itemio.io` is 0.
 3. The drawer offers its diamonds. They are taken: `#success_output itemio.io` is 1.
 4. The drawer removes `#count_to_remove itemio.io` diamonds from its count, and stops offering.

@@ -6,7 +6,7 @@ Vanilla containers work without any setup: [input](../function_calls/input.md), 
 [transfer](../function_calls/transfer.md) and [networks](../networking/index.md) can use them directly.
 
 <figure markdown="span">
-  ![A furnace with raw iron in a hopper above it, coal in a hopper on its side, and an iron ingot next to the hopper below it](../assets/renders/furnace_sides.png){ width="280" }
+  ![A furnace and three drawers linked by hoppers: raw iron above, coal on the side, iron ingots below](../assets/renders/furnace_sides.png){ width="300" }
   <figcaption markdown="span">A furnace: the item to smelt enters from the top, the fuel from the sides, and the result leaves from the bottom.</figcaption>
 </figure>
 

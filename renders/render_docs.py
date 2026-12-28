@@ -4,6 +4,8 @@ The cables and the servos use the models of https://github.com/edayot/technicalu
 the drawer uses the one of https://github.com/edayot/SimpleDrawer.
 
 Each function of `SCENES` makes one image. To add one, write a function that returns a `Scene`.
+Only show what works in the game: put the items in containers, because the hoppers around a custom
+container don't pick up the ones dropped on top of them.
 """
 
 from copy import deepcopy
@@ -83,10 +85,6 @@ class Scene:
     def servo(self, pos: Position, side: str, kind: str):
         """A servo in the block of a cable, attached to the container on this side."""
         self.servos[pos, side] = kind
-
-    def item(self, pos: tuple[float, float, float], item: str, size: float = 0.6):
-        """An item that floats, turned towards the camera."""
-        self.display(pos, item, scale=(size, size, size), yaw=180 + self.yaw)
 
     def drawer(self, pos: Position, *items: str):
         """A drawer facing south, with one slot per item, from top to bottom."""
@@ -243,13 +241,13 @@ def concepts(ctx: Context) -> Scene:
 
 
 def first_container(ctx: Context) -> Scene:
-    """The test of the first tutorial: a hopper above the container, another one below."""
-    scene = Scene(ctx, (1, 4, 1))
-    scene.display((0.25, 3.3, 0.35), "minecraft:dirt", scale=(0.3, 0.3, 0.3))
-    scene.display((0.75, 3.3, 0.65), "minecraft:stone", scale=(0.3, 0.3, 0.3))
+    """The container of the first tutorial, between two hoppers and two drawers."""
+    scene = Scene(ctx, (2, 4, 1), pitch=20)
+    scene.drawer((0, 3, 0), "minecraft:dirt", "minecraft:stone")
     scene.block((0, 2, 0), "hopper", facing="down", enabled="true")
     scene.block((0, 1, 0), "barrel", facing="north", open="false")
-    scene.block((0, 0, 0), "hopper", facing="down", enabled="true")
+    scene.block((0, 0, 0), "hopper", facing="east", enabled="true")
+    scene.drawer((1, 0, 0), "minecraft:diamond")
     return scene
 
 
@@ -266,14 +264,14 @@ def first_network(ctx: Context) -> Scene:
 
 def furnace_sides(ctx: Context) -> Scene:
     """The slots of a furnace depend on the side: item to smelt, fuel, result."""
-    scene = Scene(ctx, (3, 4, 1))
-    scene.item((1.5, 3.3, 0.5), "minecraft:raw_iron", size=0.5)
+    scene = Scene(ctx, (3, 4, 1), pitch=20)
+    scene.drawer((1, 3, 0), "minecraft:raw_iron")
     scene.block((1, 2, 0), "hopper", facing="down", enabled="true")
-    scene.item((0.5, 2.3, 0.5), "minecraft:coal", size=0.5)
+    scene.drawer((0, 2, 0), "minecraft:coal")
     scene.block((0, 1, 0), "hopper", facing="east", enabled="true")
     scene.block((1, 1, 0), "furnace", facing="south", lit="true")
-    scene.block((1, 0, 0), "hopper", facing="down", enabled="true")
-    scene.item((2.35, 0.4, 1), "minecraft:iron_ingot", size=0.5)
+    scene.block((1, 0, 0), "hopper", facing="east", enabled="true")
+    scene.drawer((2, 0, 0), "minecraft:iron_ingot")
     return scene
 
 
@@ -317,13 +315,12 @@ def two_networks(ctx: Context) -> Scene:
 
 def auto_handled_output(ctx: Context) -> Scene:
     """A drawer with two stacks, a network only takes the second one."""
-    scene = Scene(ctx, (4, 2, 1), yaw=-20)
+    scene = Scene(ctx, (4, 1, 1), yaw=-20)
     scene.drawer((0, 0, 0), "minecraft:stone", "minecraft:diamond")
     scene.cable((1, 0, 0), (2, 0, 0))
     scene.servo((1, 0, 0), "west", "extract")
     scene.servo((2, 0, 0), "east", "insert")
-    scene.block((3, 0, 0), "barrel", facing="up", open="false")
-    scene.item((2, 1.1, 0.5), "minecraft:diamond")
+    scene.drawer((3, 0, 0), "minecraft:diamond")
     return scene
 
 

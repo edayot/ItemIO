@@ -8,8 +8,8 @@ This tutorial turns a barrel into a custom container with two usable slots:
 The other slots of the barrel can't be reached by hoppers or cables.
 
 <figure markdown="span">
-  ![A hopper with dirt and stone above a barrel, and another hopper below the barrel](../assets/renders/first_container.png){ width="200" }
-  <figcaption markdown="span">The dirt enters the barrel, the stone stays in the hopper.</figcaption>
+  ![A drawer with dirt and stone, a hopper, the barrel, another hopper, and a drawer with diamonds](../assets/renders/first_container.png){ width="240" }
+  <figcaption markdown="span">The hopper above the barrel only inserts the dirt of the first drawer. The hopper below takes what is in the second slot, here diamonds.</figcaption>
 </figure>
 
 You need a datapack with [ItemIO installed](installation.md).
@@ -72,9 +72,13 @@ Run this function at the position of the block to place:
 
 ## Try it
 
-1. Place a hopper above the barrel, facing down, and put dirt and stone in it.
+1. Place a hopper above the barrel, facing down. Open it, and put dirt and stone in it.
    The dirt goes to the first slot, the stone stays in the hopper.
 2. Place a hopper below the barrel and put any item in the second slot. The hopper takes it.
+
+!!! note
+    Don't drop the items on top of the hopper: the hoppers around a custom container
+    [don't pick them up](../known_limitations.md#hoppers-dont-pick-up-items-on-top-of-them).
 
 If nothing moves, see [Troubleshooting](../troubleshooting.md#my-container-ignores-items).
 
