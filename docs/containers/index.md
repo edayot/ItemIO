@@ -38,7 +38,7 @@ When the block is destroyed, call `#!mcfunction function #itemio:calls/container
 | `itemio.container.nope` | Nothing can be inserted or extracted, even if the block is a vanilla container. For custom blocks that only use a container for their look. |
 | `itemio.container.not_vanilla_container` | [Leaves the hoppers around alone](#hopper-protection). Use it when the block can't exchange items with hoppers anyway. |
 | `itemio.container.hopper_protection_{offset}` | [Protects from hoppers further away](#hopper-protection). For blocks larger than one block. |
-| `itemio.container.nbt_items` | The items are [stored somewhere else](#items-stored-somewhere-else) than in the block. |
+| `itemio.container.nbt_items` | The items [are not in the block](#items-outside-of-the-block), but in an entity for example. |
 | `itemio.container.auto_handled_io` | The container [handles its items itself](#auto-handled-io). |
 
 ItemIO reads these tags during `#itemio:calls/container/init`, so add them before.
@@ -89,23 +89,30 @@ ItemIO then moves the items itself, following the IOConfig.
   container, on the X and Z axes. `offset` goes from 1 to 19: `itemio.container.hopper_protection_10` is for a distance of
   1 block, `itemio.container.hopper_protection_5` for half a block.
 
-## Items stored somewhere else
+## Items outside of the block
 
-By default, ItemIO reads and writes the items of the block. With the tag `itemio.container.nbt_items`, it uses the NBT path
-stored in `data.itemio.nbt_items_path` instead:
+By default, ItemIO uses the items of the **block** where the container entity is. Some containers have no such block. For example,
+the items of a chest minecart are in the NBT of the minecart. To use a container like this:
 
-| Path | |
-| --- | --- |
-| `block ~ ~ ~ Items` | Valid |
-| `entity @s data.Inventory` | Valid |
-| `entity @s data.complex_list[0]` | Not valid: it must not end with an index |
+1. Add the tag `itemio.container.nbt_items` to the container entity. ItemIO then ignores the block.
+2. Write where the items are in `data.itemio.nbt_items_path`. It is the path of a list of items, in the same format as the items of
+   a chest:
 
-`@s` is the container entity. Two more tags change it:
+    | Path | |
+    | --- | --- |
+    | `entity @s data.Inventory` | Valid |
+    | `block ~ ~ ~ Items` | Valid |
+    | `entity @s data.complex_list[0]` | Not valid: it must not end with an index |
 
-- `itemio.container.nbt_items.on_passengers`: `@s` is the passenger of the container entity
-- `itemio.container.nbt_items.on_vehicle`: `@s` is the vehicle of the container entity
+3. If the items belong to another entity, add one of these tags. They change who `@s` is in the path:
 
-[The custom chest minecart](../getting_started/advanced_usage.md) uses this.
+    | Tag | `@s` is |
+    | --- | --- |
+    | None of them | The container entity |
+    | `itemio.container.nbt_items.on_vehicle` | The entity that the container entity is riding |
+    | `itemio.container.nbt_items.on_passengers` | The passenger of the container entity. There must be exactly one. |
+
+[The custom chest minecart](../getting_started/advanced_usage.md) is a complete example.
 
 ## Auto handled IO
 
@@ -121,7 +128,7 @@ ItemIO reads the configuration of a container in the `data` field of its entity:
 | Path | Content |
 | --- | --- |
 | `data.itemio.ioconfig` | The [IOConfig](#ioconfig-data-structure) |
-| `data.itemio.nbt_items_path` | The path of the [items stored somewhere else](#items-stored-somewhere-else) |
+| `data.itemio.nbt_items_path` | Where the items are, when they [are not in the block](#items-outside-of-the-block) |
 
 ??? note "Locations used before 2.0.0"
     When `data.itemio.ioconfig` doesn't exist, the configuration is read from the item of the entity:

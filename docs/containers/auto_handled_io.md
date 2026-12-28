@@ -35,17 +35,17 @@ execute
 ItemIO calls `#itemio:event/auto_handled_output` when an item is about to be extracted. Offer your stacks one by one with
 `#!mcfunction function #itemio:calls/offer`, until one is taken.
 
-```mermaid
-sequenceDiagram
-  participant I as ItemIO
-  participant C as Your container
-  I->>C: event/auto_handled_output
-  C->>I: calls/offer (first stack)
-  I-->>C: success_output = 0 (refused)
-  C->>I: calls/offer (second stack)
-  I-->>C: success_output = 1 (taken)
-  Note over C: Remove the count
-```
+<figure markdown="span">
+  ![A drawer with stone and diamonds, an extract servo on its side, and a diamond above the cables](../assets/renders/auto_handled_output.png){ width="440" }
+  <figcaption markdown="span">The servo only accepts diamonds: the stone is refused, the diamond is taken.</figcaption>
+</figure>
+
+In this example, the drawer is an auto handled container with two stacks:
+
+1. The servo wants an item: ItemIO calls `#itemio:event/auto_handled_output` as the drawer.
+2. The drawer offers its stone with `#itemio:calls/offer`. It is refused: `#success_output itemio.io` is 0.
+3. The drawer offers its diamonds. They are taken: `#success_output itemio.io` is 1.
+4. The drawer removes `#count_to_remove itemio.io` diamonds from its count, and stops offering.
 
 ItemIO checks the filters, the exact item and the maximum count asked by the call. During a transfer, it also moves the item
 to its destination.

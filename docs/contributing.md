@@ -54,6 +54,17 @@ uv run --group docs zensical build --clean --strict
 Each pull request is built, and gets a comment with a link to a **preview** of the documentation. The preview is updated at each push, and
 removed when the pull request is closed. The site itself is updated when the pull request is merged.
 
+The 3D images are rendered by [model_resolver](https://github.com/edayot/model_resolver) from the scenes in `renders/render_docs.py`.
+The images are committed: render them again when you change a scene.
+
+```bash
+# Render the images in docs/assets/renders/
+uv run --group renders beet -p renders/beet.yaml
+
+# On a machine without a display
+PYOPENGL_PLATFORM=egl uv run --group renders beet -p renders/beet.yaml
+```
+
 Some conventions:
 
 - The commands use the syntax of bolt, with `mcfunction` as the language of the code block.

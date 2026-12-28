@@ -3,15 +3,17 @@
 This tutorial connects two barrels with cables. The network takes one item per second from the first barrel and puts it
 in the second one.
 
-```mermaid
-flowchart LR
-  A[Barrel] -->|extract servo| B[Cable]
-  B --- C[Cable]
-  C -->|insert servo| D[Barrel]
-```
+<figure markdown="span">
+  ![Two barrels linked by two cables, with a servo on each barrel](../assets/renders/first_network.png){ width="560" }
+  <figcaption markdown="span">From left to right: barrel, extract servo, two cables, insert servo, barrel.</figcaption>
+</figure>
 
 The four blocks are in a line towards the east: barrel, cable, cable, barrel. The two servos are item frames.
 Each one is **in the block of a cable** and **attached to a barrel**.
+
+!!! note
+    ItemIO has no models: they come from your resource pack. In this tutorial, you will see conduits and item frames in the game. The image
+    uses the models of [TechnicalUtils](https://github.com/edayot/technicalutils).
 
 You need a datapack with [ItemIO installed](installation.md).
 
@@ -88,10 +90,6 @@ Run this function at the position of the first barrel:
     ```
 
 The diamonds move to the second barrel, one per second.
-
-!!! tip "Why a conduit?"
-    An item frame breaks when it overlaps a block with a large hitbox. A conduit is small enough, and it has no items of
-    its own. Any other small block works.
 
 ## Go faster
 

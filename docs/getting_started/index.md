@@ -24,14 +24,10 @@ A **network** moves items between containers that don't touch each other. It is 
 - **Servos** connect a cable to a container. An *extract* servo takes items from its container,
   an *insert* servo puts items in its container.
 
-```mermaid
-flowchart LR
-  A[Chest] -->|extract servo| B[Cable]
-  B --- C[Cable]
-  C --- D[Cable]
-  C -->|insert servo| E[Furnace]
-  D -->|insert servo| F[Custom container]
-```
+<figure markdown="span">
+  ![A line of cables above a barrel, a furnace and a drawer, with a servo between each container and its cable](../assets/renders/concepts.png){ width="560" }
+  <figcaption markdown="span">The extract servo (green, on the left) takes the items of a barrel. The two insert servos put them in a furnace and in a custom container. Models from [TechnicalUtils](https://github.com/edayot/technicalutils).</figcaption>
+</figure>
 
 ItemIO moves the items. Your datapack provides the blocks: how they look, how players place and break them.
 

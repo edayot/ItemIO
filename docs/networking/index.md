@@ -2,12 +2,10 @@
 
 A network moves items between containers through cables.
 
-```mermaid
-flowchart LR
-  A[Chest] -->|extract servo| B[Cable]
-  B --- C[Cable]
-  C -->|insert servo| D[Furnace]
-```
+<figure markdown="span">
+  ![Three cables linking a barrel to a furnace, with a servo on top of each container](../assets/renders/networking.png){ width="420" }
+  <figcaption markdown="span">A barrel, an extract servo (green), three cables, an insert servo and a furnace. Models from [TechnicalUtils](https://github.com/edayot/technicalutils).</figcaption>
+</figure>
 
 - A [cable](cables.md) is an entity at the center of a block. It connects to the cables of the six blocks around it.
 - A [servo](servos.md) is an item frame in the block of a cable, attached to a container.

@@ -27,6 +27,10 @@ dev = [
 docs = [
     "zensical>=0.1.8",
 ]
+renders = [
+    # pinned: renders/render_docs.py corrects the position of the entities of this version
+    "model-resolver==2.0.0",
+]
 
 [tool.semantic_release]
 major_on_zero = false

@@ -382,6 +382,9 @@ dev = [
 docs = [
     { name = "zensical" },
 ]
+renders = [
+    { name = "model-resolver" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -398,6 +401,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [{ name = "python-semantic-release", specifier = ">=8.7.0" }]
 docs = [{ name = "zensical", specifier = ">=0.1.8" }]
+renders = [{ name = "model-resolver", specifier = "==2.0.0" }]
 
 [[package]]
 name = "jinja2"
@@ -559,6 +563,24 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a5/66/eae758a60a67f32cd1edf9c9e89a2e606d70801efc2d50c4f5bdbf60bda8/mecha-0.107.0.tar.gz", hash = "sha256:15aee65ff1b81ccd1563f17a3ad8b2f17ea852ef48a81d44ceb6e74165eb353b", size = 655532, upload-time = "2026-10-21T14:47:42.777Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b9/a6/7567d2a2ba2ca534eea98d317054946643ba7aaaadde7f84eba305431b8b/mecha-0.107.0-py3-none-any.whl", hash = "sha256:0199823515945dcd70ff4a632fb5e54be76aff6d93c6d0298c75c25294966534", size = 686347, upload-time = "2026-10-21T14:47:41.546Z" },
+]
+
+[[package]]
+name = "model-resolver"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "beet" },
+    { name = "click" },
+    { name = "nbtlib" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pydantic" },
+    { name = "pyopengl" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/21/f9/21d3c8bb5663b968249b88c17c35c8ee235890bced272d9471f4949db1cc/model_resolver-2.0.0.tar.gz", hash = "sha256:42b9829de07beefb2c28668b7d327abfbb318d7b5b563aaaafc5ee444e226457", size = 1604175, upload-time = "2026-12-27T14:32:01.852Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7a/32/acf0b1b60a81e980f9b822d6272a405f877a1305c9b52e7d199c2616ea48/model_resolver-2.0.0-py3-none-any.whl", hash = "sha256:7b6b5130fcffe32572b296554a6ca88fd5b0c2a44292d1dd5a02d6cf9c48a847", size = 114924, upload-time = "2026-12-27T14:32:00.626Z" },
 ]
 
 [[package]]
@@ -769,6 +791,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/94/bb/038ee0be2b985c5d7e81145d0c5212cd3ef3a3a17ba3e1c3c4618d9bf2d5/pymdown_extensions-14.1.tar.gz", hash = "sha256:631014f666999ef18724be596a808ed0e88a3b3d44c7fb160048ba031ce8dcbe", size = 960561, upload-time = "2026-12-28T15:30:05.925Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/11/d5/db45efb6591e5a8c88c17b465df5de845c20341cfc3a706b2c00f7080324/pymdown_extensions-14.1-py3-none-any.whl", hash = "sha256:b2807d66b11fe7d0f870c0e1a599146c7aeec48799506b871968fcba508ce665", size = 302334, upload-time = "2026-12-28T15:30:04.225Z" },
+]
+
+[[package]]
+name = "pyopengl"
+version = "3.1.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/16/912b7225d56284859cd9a672827f18be43f8012f8b7b932bc4bd959a298e/pyopengl-3.1.10.tar.gz", hash = "sha256:c4a02d6866b54eb119c8e9b3fb04fa835a95ab802dd96607ab4cdb0012df8335", size = 1915580, upload-time = "2025-08-18T02:33:01.76Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/de/e4/1ba6f44e491c4eece978685230dde56b14d51a0365bc1b774ddaa94d14cd/pyopengl-3.1.10-py3-none-any.whl", hash = "sha256:794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f", size = 3194996, upload-time = "2025-08-18T02:32:59.902Z" },
 ]
 
 [[package]]
