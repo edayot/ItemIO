@@ -2,6 +2,15 @@
 
 
 
+## v2.0.1 (2026-12-28)
+
+### Documentation
+
+* docs: new icon and restore the known limitations page
+
+Use the new icon for pack.png and the documentation favicon (pack.svg replaces pack.ico). Document again that the hoppers around a custom container don't pick up the items on top of them. ([`53cd6a1`](https://github.com/edayot/ItemIO/commit/53cd6a13a9482578eb9eb7b47addff75e5998266))
+
+
 ## v2.0.0 (2026-12-27)
 
 ### Features
