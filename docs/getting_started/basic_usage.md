@@ -7,6 +7,11 @@ This tutorial turns a barrel into a custom container with two usable slots:
 
 The other slots of the barrel can't be reached by hoppers or cables.
 
+<figure markdown="span">
+  ![A hopper with dirt and stone above a barrel, and another hopper below the barrel](../assets/renders/first_container.png){ width="200" }
+  <figcaption markdown="span">The dirt enters the barrel, the stone stays in the hopper.</figcaption>
+</figure>
+
 You need a datapack with [ItemIO installed](installation.md).
 
 ## Place the container

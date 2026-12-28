@@ -36,8 +36,8 @@ ItemIO calls `#itemio:event/auto_handled_output` when an item is about to be ext
 `#!mcfunction function #itemio:calls/offer`, until one is taken.
 
 <figure markdown="span">
-  ![A drawer with stone and diamonds, an extract servo on its side, and a diamond above the cables](../assets/renders/auto_handled_output.png){ width="440" }
-  <figcaption markdown="span">The servo only accepts diamonds: the stone is refused, the diamond is taken.</figcaption>
+  ![A drawer with stone and diamonds, linked to a barrel by cables, and a diamond above the cables](../assets/renders/auto_handled_output.png){ width="480" }
+  <figcaption markdown="span">The network only accepts diamonds: the stone is refused, the diamond is taken.</figcaption>
 </figure>
 
 In this example, the drawer is an auto handled container with two stacks:

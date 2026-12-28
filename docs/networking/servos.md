@@ -62,15 +62,13 @@ from it. The score `itemio.math` of the servo is 1 when it is connected, else 0.
 
 ### Example
 
-<div class="grid" markdown>
+The servo of [TechnicalUtils](https://github.com/edayot/technicalutils) has four models. The connected ones are open, to let the cable through.
 
-![All the states of a servo](servos.gif)
+| 0: insert | 1: insert, connected | 2: extract | 3: extract, connected |
+| --- | --- | --- | --- |
+| ![Insert servo on a barrel](../assets/renders/servo_insert.png){ width="130" } | ![Insert servo on a barrel, with a cable](../assets/renders/servo_insert_connected.png){ width="130" } | ![Extract servo on a barrel](../assets/renders/servo_extract.png){ width="130" } | ![Extract servo on a barrel, with a cable](../assets/renders/servo_extract_connected.png){ width="130" } |
 
-The servos of [TransportDuct](https://github.com/edayot/TransportDuct/): insert or extract, connected or not.
-
-</div>
-
-This function uses four models: 0 and 1 for an insert servo, 2 and 3 for an extract servo. The odd ones are connected.
+This function chooses between them:
 
 ```mcfunction
 # example:update_servo, in the tag #itemio:event/network_update
@@ -88,12 +86,13 @@ execute
             run scoreboard players get #model example.math
 ```
 
-??? example "The models of TransportDuct, for Minecraft 1.21.3 and older"
-    TransportDuct starts at `1430117` instead of 0. Its models are in
-    [its repository](https://github.com/edayot/TransportDuct/tree/master/assets/transportduct/models/block/servo).
-    Since Minecraft 1.21.4, `overrides` is replaced by the
-    [item model definitions](https://minecraft.wiki/w/Items_model_definition).
+The item of the servo uses this item model. Set the component `minecraft:item_model` of the item to `example:servo`.
 
-    ```json title="assets/minecraft/models/item/furnace.json"
+??? example "The item model, with the models of TechnicalUtils"
+    The four models are in
+    [its repository](https://github.com/edayot/technicalutils/tree/master/src/assets/technicalutils/models/item/servo).
+    Their `display` lays them flat on the container.
+
+    ```json title="assets/example/items/servo.json"
     {% include "./servos.json" %}
     ```

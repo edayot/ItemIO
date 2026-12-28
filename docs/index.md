@@ -37,4 +37,4 @@ It supports Minecraft 26.3, 26.4 and 26.4.1.
 
 </div>
 
-These videos use [TransportDuct](https://github.com/edayot/TransportDuct), a datapack that adds cables and servos with ItemIO.
+ItemIO moves the items. The cables and the servos of these videos are added by a datapack that uses it.

@@ -24,6 +24,16 @@ execute
 Call `#!mcfunction function #itemio:calls/cables/destroy` **as and at** the entity, then kill it. ItemIO splits the network if
 needed.
 
+<div class="grid" markdown>
+
+![Two barrels linked by five cables](../assets/renders/one_network.png)
+
+![The same barrels and cables, without the cable in the middle](../assets/renders/two_networks.png)
+
+</div>
+
+When the cable in the middle is destroyed, there are two networks: the items can't go from one barrel to the other anymore.
+
 ```mcfunction
 execute
     as @e[tag=example.cable]
@@ -50,14 +60,10 @@ With 64 models, the score directly gives the model to use.
 
 ### Example
 
-<div class="grid" markdown>
-
-![All the states of a cable](cables.gif)
-
-This animation shows the 64 states of the cable of [TransportDuct](https://github.com/edayot/TransportDuct/). It was made with
-[Isometric Renders](https://github.com/glisco03/isometric-renders).
-
-</div>
+<figure markdown="span">
+  ![Animation of a cable that goes through its 64 states, with its connected sides and its score](../assets/renders/cable_states.webp){ width="300" }
+  <figcaption markdown="span">The 64 states of the cable of [TechnicalUtils](https://github.com/edayot/technicalutils). One connection changes at each step.</figcaption>
+</figure>
 
 This function writes the score of the cable in the custom model data of its item, to choose between 64 models:
 
@@ -72,12 +78,16 @@ execute
             run scoreboard players get @s itemio.math
 ```
 
-??? example "The models of TransportDuct, for Minecraft 1.21.3 and older"
-    TransportDuct starts at `1430300` instead of 0. Its models are in
-    [its repository](https://github.com/edayot/TransportDuct/tree/master/assets/transportduct/models/block/item_cable).
-    Since Minecraft 1.21.4, `overrides` is replaced by the
-    [item model definitions](https://minecraft.wiki/w/Items_model_definition).
+The item of the cable uses this item model, which gives a model to each score. Set the component `minecraft:item_model` of the item to
+`example:cable`.
 
-    ```json title="assets/minecraft/models/item/structure_void.json"
+??? example "The item model, with the models of TechnicalUtils"
+    The 64 models are in
+    [its repository](https://github.com/edayot/technicalutils/tree/master/src/assets/technicalutils/models/item_cable).
+
+    ```json title="assets/example/items/cable.json"
     {% include "./cables.json" %}
     ```
+
+!!! tip
+    An item display turns its model by half a turn: what you draw on the south side of the model is on the north side in the game.

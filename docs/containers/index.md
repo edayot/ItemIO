@@ -5,8 +5,12 @@
 Vanilla containers work without any setup: [input](../function_calls/input.md), [output](../function_calls/output.md),
 [transfer](../function_calls/transfer.md) and [networks](../networking/index.md) can use them directly.
 
-Each side gives access to the same slots as in the game. For example, the top of a furnace leads to the item to smelt, and its
-sides to the fuel. ItemIO doesn't check that the item makes sense in the slot: see
+<figure markdown="span">
+  ![A furnace with raw iron in a hopper above it, coal in a hopper on its side, and an iron ingot next to the hopper below it](../assets/renders/furnace_sides.png){ width="280" }
+  <figcaption markdown="span">A furnace: the item to smelt enters from the top, the fuel from the sides, and the result leaves from the bottom.</figcaption>
+</figure>
+
+Each side gives access to the same slots as in the game. ItemIO doesn't check that the item makes sense in the slot: see
 [Known limitations](../known_limitations.md#furnaces-accept-any-item-as-fuel).
 
 Supported blocks: chests (double and copper chests included), barrels, shulker boxes, hoppers, droppers, dispensers, crafters,

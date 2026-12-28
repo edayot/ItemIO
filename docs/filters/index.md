@@ -7,6 +7,11 @@ A filter decides which items are accepted. You can use filters:
 - on [output](../function_calls/output.md) and [transfer](../function_calls/transfer.md) calls
 - in your own functions, with [`#itemio:calls/filters_v2`](function_calls.md#itemiocallsfilters_v2)
 
+<figure markdown="span">
+  ![A barrel linked by cables to three drawers: diamonds, gold ingots and iron ingots](../assets/renders/sorting.png){ width="560" }
+  <figcaption markdown="span">Each insert servo has its own filter: the items of the barrel are sorted.</figcaption>
+</figure>
+
 ## How they combine
 
 Filters are always written as a **list**. An item is accepted when **at least one** filter of the list matches. A filter

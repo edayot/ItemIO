@@ -112,4 +112,4 @@ data modify entity @s data.itemio.ioconfig.filters set value [{id:["minecraft:di
 
 - [Cables](../networking/cables.md): change the model of a cable depending on its connections, and remove it.
 - [Servos](../networking/servos.md): every option of the servos.
-- [TransportDuct](https://github.com/edayot/TransportDuct): a complete datapack with cables and servos that players can craft.
+- [TechnicalUtils](https://github.com/edayot/technicalutils): a datapack with cables and servos that players can craft.

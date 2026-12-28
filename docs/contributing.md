@@ -55,7 +55,8 @@ Each pull request is built, and gets a comment with a link to a **preview** of t
 removed when the pull request is closed. The site itself is updated when the pull request is merged.
 
 The 3D images are rendered by [model_resolver](https://github.com/edayot/model_resolver) from the scenes in `renders/render_docs.py`.
-The images are committed: render them again when you change a scene.
+Each function of `SCENES` makes one image: to add an image, add a function. The images are committed, render them again when you change a
+scene.
 
 ```bash
 # Render the images in docs/assets/renders/
