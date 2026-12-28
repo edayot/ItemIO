@@ -1,72 +1,43 @@
+# Featured datapacks
 
+These datapacks use ItemIO in a way that is worth a look.
 
+<div class="grid cards" markdown>
 
-# ⭐ Featured Datapacks
+- **[SimpleDrawer](https://github.com/edayot/SimpleDrawer)** 📦 🧩
 
-Featured datapacks are datapacks that uses ItemIO in a way that is worth mentioning.
+    ![SimpleDrawer](https://edayot.github.io/SimpleDrawer/_images/logo.png){ width="200" }
 
-If you think your datapack should be featured, feel free to open a PR & edit [this file](https://github.com/edayot/ItemIO/blob/master/docs/featured.md).
+    Adds drawers to Minecraft.
 
----
+- **[SimplEnergy](https://github.com/Stoupy51/SimplEnergy)** 📦 🔌
 
+    ![SimplEnergy](https://raw.githubusercontent.com/Stoupy51/SimplEnergy/refs/heads/main/assets/showcase/primary.png){ width="200" }
 
+    Adds simple energy mechanics to a survival world.
 
-::::{grid} 1 1 2 2
-:gutter: 2
+</div>
 
-```{grid-item-card}
-:link: https://github.com/edayot/SimpleDrawer
-:link-type: github
-
-![logo](https://edayot.github.io/SimpleDrawer/_images/logo.png)
-^^^
-A simple datapack that adds a drawers to minecraft.
-
-Features : 📦 🧩
-
-```
-
-```{grid-item-card}
-:link: https://github.com/Stoupy51/SimplEnergy
-:link-type: github
-
-![logo](https://raw.githubusercontent.com/Stoupy51/SimplEnergy/refs/heads/main/assets/showcase/primary.png)
-^^^
-SimplEnergy is a simple Energy Datapack created to add simples energy mechanics in your survival world.
-
-Features : 📦 🔌
-
-```
-
-::::
-
-
----
-## Emoji tags
-| Emoji | Description |
+| Emoji | The datapack uses |
 | --- | --- |
-| 📦 | Custom containers are uses in the datapack |
-| 🔌 | Networking is implemented in the datapack |
-| 🔧 | Filters are used in the datapack |
-| 🧩 | Auto handling IO is implemented in the datapack |
+| 📦 | [Custom containers](containers/index.md) |
+| 🔌 | [Networks](networking/index.md) |
+| 🔧 | [Filters](filters/index.md) |
+| 🧩 | [Auto handled IO](containers/auto_handled_io.md) |
 
+## Add your datapack
 
-`````{dropdown} Template
+Open a pull request that adds an entry at the end of the list in
+[this file](https://github.com/edayot/ItemIO/blob/master/docs/featured.md). The pull request gets a preview of the page.
 
-This is the template for featured datapacks. Please add your datapack at the end of the list.
+??? example "Template"
 
-````
-```{grid-item-card}
-:link: <git link>
-:link-type: github
+    ```md
+    - **[<name>](<link>)** <emojis>
 
-![logo](<image link, should be small with a transparent font, & hosted on the git project>)
-^^^
-<Small description>
+        ![<name>](<image link>){ width="200" }
 
-Features : <list of emoji tags>
+        <short description>
+    ```
 
-```
-````
-
----
+    The image must have a transparent background and be hosted in your project.

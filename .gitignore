@@ -5,8 +5,7 @@ __pycache__
 .DS_Store
 pack.mcmeta
 dist/
-docs/_build/
-_build/
+site/
 *.zip
 !releases/included/*.zip
 !releases/included/none/pack.mcmeta

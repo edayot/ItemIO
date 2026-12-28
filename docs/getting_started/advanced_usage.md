@@ -1,75 +1,52 @@
-# 🔧 Advanced Usage
+# Example: a custom chest minecart
 
+!!! warning
+    This is a proof of concept, not something to use in a real datapack.
 
-## A minecart chest, but custom
+A container doesn't have to be a block. This example makes a chest minecart whose first three slots only accept dirt.
 
-:::{admonition} Warning
-:class: warning
-This is a proof of concept, this usage is not recommended.
-:::
+A chest minecart is not one of the entities ItemIO accepts as a container. The container is a marker riding the minecart,
+and two tags tell ItemIO where the items are:
 
-
-This function uses the `itemio.container.nbt_items` and `itemio.container.nbt_items.on_vehicle` tags to make a minecart chest with an ioconfig. The ioconfig is set to accept only dirt in the first 3 slots, and the nbt_items_path is set to "entity @s Items".
-
-
-Under the hood, the container is the marker entity, but it points to the minecart chest via an `execute on vehicle` command. 
-
-Here it's required to use a marker, because an chest_minecart can't hold an itemio.ioconfig NBT tag.
-
+- `itemio.container.nbt_items`: the items are at the NBT path `data.itemio.nbt_items_path`, not in a block
+- `itemio.container.nbt_items.on_vehicle`: read this path as the vehicle of the marker
 
 ```mcfunction
-
-
 summon chest_minecart ~ ~ ~ {
-    Passengers:[{id:"minecraft:marker",
-    Tags:[
-        "example.chest_minecart_container.base",
-        "itemio.container",
-        "itemio.container.hopper",
-        "itemio.container.nbt_items",
-        "itemio.container.nbt_items.on_vehicle"
+    Tags: ["example.chest_minecart", "example.chest_minecart.summoned"],
+    Passengers: [{
+        id: "minecraft:marker",
+        Tags: [
+            "itemio.container",
+            "itemio.container.hopper",
+            "itemio.container.nbt_items",
+            "itemio.container.nbt_items.on_vehicle"
         ]
-    }],
-    Tags:["example.chest_minecart_container","example.chest_minecart_container.summoned"]
-
+    }]
 }
 
-
-execute 
-    as @e[tag=example.chest_minecart_container.summoned]
-    run function ~/on_summon:
-        tag @s remove example.chest_minecart_container.summoned
-        execute 
-            on passengers 
-            run function ./on_summon_marker:
+execute
+    as @e[tag=example.chest_minecart.summoned]
+    run function example:chest_minecart/on_summon:
+        tag @s remove example.chest_minecart.summoned
+        execute
+            on passengers
+            run function example:chest_minecart/on_summon_marker:
                 data modify entity @s data.itemio.ioconfig set value []
-                data modify entity @s data.itemio.ioconfig append value {
-                    Slot:0b,
-                    mode: "input",
-                    allowed_side:{bottom:1b,north:1b,east:1b,south:1b,west:1b,top:1b},
-                    filters:[
-                        {id:["minecraft:dirt"]}
-                    ]
-                }
-                data modify entity @s data.itemio.ioconfig append value {
-                    Slot:1b,
-                    mode: "input",
-                    allowed_side:{bottom:1b,north:1b,east:1b,south:1b,west:1b,top:1b},
-                    filters:[
-                        {id:["minecraft:dirt"]}
-                    ]
-                }
-                data modify entity @s data.itemio.ioconfig append value {
-                    Slot:2b,
-                    mode: "input",
-                    allowed_side:{bottom:1b,north:1b,east:1b,south:1b,west:1b,top:1b},
-                    filters:[
-                        {id:["minecraft:dirt"]}
-                    ]
-                }
+                for slot in range(3):
+                    data modify entity @s data.itemio.ioconfig append value {
+                        Slot: slot,
+                        mode: "input",
+                        allowed_side: {north: 1b, south: 1b, east: 1b, west: 1b, top: 1b, bottom: 1b},
+                        filters: [{id: ["minecraft:dirt"]}]
+                    }
+
+                # "@s" is the minecart here, because of the tag on_vehicle
                 data modify entity @s data.itemio.nbt_items_path set value "entity @s Items"
 
-
                 function #itemio:calls/container/init
-
 ```
+
+The `for` loop is a feature of bolt: it writes the command once per slot.
+
+See [Items stored somewhere else](../containers/index.md#items-stored-somewhere-else) for the details of these tags.

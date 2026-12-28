@@ -1,145 +1,99 @@
-# 🔧 Servos
+# Servos
 
-Servos are custom block parts of a network that can input/output items from/to containers.
+A servo links a network to a container. It is an item frame **in the block of a cable** and **attached to a container**.
 
-## Place/destroy function call
+## Place a servo
 
-- On place : ``function #itemio:calls/servos/init``{l=mcfunction}
-- On destroy : ``function #itemio:calls/servos/destroy``{l=mcfunction}
+1. Summon an `item_frame` or a `glow_item_frame` in the block of the cable, with the container behind it.
+   The container can be vanilla or [custom](../containers/index.md).
+2. Add the tag `itemio.servo`, and the tag of its role:
+    - `itemio.servo.extract`: takes items from the container
+    - `itemio.servo.insert`: puts items in the container
+3. Set its [scores](#scores).
+4. Call `#!mcfunction function #itemio:calls/servos/init` as the item frame.
 
-## Tags
+[Your first network](../getting_started/first_network.md) is a complete example.
 
+The side used by the servo is the face of the container it is attached to. It must be allowed by the
+[IOConfig](../containers/index.md#ioconfig-data-structure) of a custom container.
 
-To declare a block as a servos you need to add the tag ``itemio.servo`` to the block. Additionally you can add these tags to the block:
+## Destroy a servo
 
-- ``itemio.servo.insert`` : To declare the servo as an insert servo
-- ``itemio.servo.extract`` : To declare the servo as an extract servo
-
-
-## Cable update function event
-
-This function tag is trigger when a servo connection is updated.
-
-``function #itemio:event/network_update``{l=mcfunction}
-
-Servos' itemio.math value is a boolean indicating if the servo is connected to a network or not.
-
-```
-1 -> connected
-0 -> not connected
-```
-
-## NBT handling
-Servos has their own config ``@s data.itemio.ioconfig`` :
-- ``filters`` : the filters of the moved items
-- ``items`` : a list of exact items (ORed), ignored when filters are set
-
-When ``data.itemio.ioconfig`` doesn't exist, the config is read from ``@s Item.components."minecraft:custom_data".itemio.ioconfig`` (where it was stored before 2.0.0).
-
-ItemIO stores in ``data.itemio.target`` the block of the servo and its side, computed by ``#itemio:calls/servos/init``.
-
-:::{admonition} Full specification 
-:class: seealso
-<https://edayot.github.io/ItemIO/filters/index.html>
-:::
-
+Call `#!mcfunction function #itemio:calls/servos/destroy` as the item frame, then kill it.
 
 ## Scores
 
-- `itemio.servo.stack_limit` : Define the number of items that can be process (range 0..64)
-- `itemio.servo.retry_limit` : Define how many times tranfer are call when process (the servo stops at the first transfer that fails)
+| Score | Description |
+| --- | --- |
+| `itemio.servo.stack_limit` | The maximum number of items per transfer, up to 64. |
+| `itemio.servo.retry_limit` | The maximum number of transfers each time the network is processed. The servo stops at the first transfer that fails. Only used by extract servos. |
 
----
-## Visual example
+!!! warning "Always set `stack_limit`"
+    In ItemIO 2.0.0 and 2.0.1, a servo without this score has a limit of 0. The network then moves nothing to custom containers, and
+    one item at a time to vanilla ones.
 
-::::::{grid} 1 1 2 2
-:gutter: 2
+The limit of both servos applies: when one allows 16 items and the other 4, a transfer moves 4 items.
 
-:::::{grid-item}
-:columns: 4 
+## Configuration
 
-::::{grid} 1 1 1 1
-:gutter: 2
+A servo reads its configuration in `data.itemio.ioconfig`. Both fields are optional.
 
-:::{grid-item-card}
+| Field | Description |
+| --- | --- |
+| `filters` | The [filters](../filters/index.md) of the items that can be moved. |
+| `items` | A list of exact items. An item must be identical to one of them, ignoring the count. |
 
-![Servos](servos.gif)
+Set only one of them. When both are set, an extract servo uses `items` and an insert servo uses `filters`.
 
-:::
+```mcfunction
+data modify entity @s data.itemio.ioconfig set value {filters: [{id: ["minecraft:diamond"]}]}
+```
 
-:::{grid-item-card} 
-An animation of all possible states of a cable, generated using [Isometric renders fabric mod](https://github.com/glisco03/isometric-renders). (This example use a different model for insert and extract servo)
+??? note "Location used before 2.0.0"
+    When `data.itemio.ioconfig` doesn't exist, the configuration is read from the item of the item frame:
+    `Item.components."minecraft:custom_data".itemio.ioconfig`.
 
+ItemIO also stores the position and the side of the container in `data.itemio.target`. Don't modify it.
 
+## Change the model
 
-:::
+ItemIO calls the function tag `#itemio:event/network_update` as the servo, each time it is connected to a network or disconnected
+from it. The score `itemio.math` of the servo is 1 when it is connected, else 0.
 
-::::
+### Example
 
-:::::
+<div class="grid" markdown>
 
-:::::{grid-item}
-:columns: 8
+![All the states of a servo](servos.gif)
 
+The servos of [TransportDuct](https://github.com/edayot/TransportDuct/): insert or extract, connected or not.
 
-::::{grid} 1 1 1 1
-:gutter: 2
+</div>
 
-:::{grid-item-card} 
+This function uses four models: 0 and 1 for an insert servo, 2 and 3 for an extract servo. The odd ones are connected.
 
-`````{dropdown} #itemio:event/network_update
-
-```{code-block} mcfunction
-:force:
-# @public
-
-execute 
-    if entity @s[tag=transportduct.servo] 
-    run function transportduct:impl/servo/update:     
-        scoreboard players set #model transportduct.math 1430117
-        scoreboard players operation #model transportduct.math += @s itemio.math
-        execute 
+```mcfunction
+# example:update_servo, in the tag #itemio:event/network_update
+execute
+    if entity @s[tag=example.servo]
+    run function example:servo/update_model:
+        scoreboard players operation #model example.math = @s itemio.math
+        execute
             if entity @s[tag=itemio.servo.extract]
-            run scoreboard players add #model transportduct.math 2
-        item modify entity @s container.0 {
-            "function": "minecraft:set_custom_model_data",
-            "value": {
-                "type": "minecraft:score",
-                "target": {
-                "type": "minecraft:fixed",
-                "name": "#model"
-                },
-                "score": "transportduct.math",
-                "scale": 1
-            }
-        }
+            run scoreboard players add #model example.math 2
 
-
-
-
+        data modify entity @s Item.components."minecraft:custom_model_data".floats set value [0f]
+        execute
+            store result entity @s Item.components."minecraft:custom_model_data".floats[0] float 1
+            run scoreboard players get #model example.math
 ```
-`````
 
-:::
+??? example "The models of TransportDuct, for Minecraft 1.21.3 and older"
+    TransportDuct starts at `1430117` instead of 0. Its models are in
+    [its repository](https://github.com/edayot/TransportDuct/tree/master/assets/transportduct/models/block/servo).
+    Since Minecraft 1.21.4, `overrides` is replaced by the
+    [item model definitions](https://minecraft.wiki/w/Items_model_definition).
 
-:::{grid-item-card}
-
-`````{dropdown} minecraft:item/furnace.json
-
-The modified structure void model. All references are [here](https://github.com/edayot/TransportDuct/tree/master/assets/transportduct/models/block/servo)
-
-```{literalinclude} ./servos.json
-```
-`````
-:::
-
-:::{grid-item-card} 
-The example [datapack](https://github.com/edayot/TransportDuct/), that implement a simple cable system.
-:::
-
-::::
-
-:::::
-
-::::::
-
+    ```json title="assets/minecraft/models/item/furnace.json"
+    {% include "./servos.json" %}
+    ```

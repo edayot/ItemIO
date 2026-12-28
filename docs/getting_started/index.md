@@ -1,36 +1,77 @@
-# 🚀 Getting Started
+# Core concepts
 
+ItemIO uses a few words in a precise way. Five minutes here will make every other page easier to read.
 
+## Containers
 
-ItemIO is a powerful library that allows multiple things. This tutorial will go over a basic usage of ItemIO, just to be compatible with the library. An other section will be dedicated to the advanced usage of ItemIO.
+A **container** is a block that holds items.
 
+- **Vanilla containers** (chests, barrels, furnaces, shulker boxes...) work with ItemIO without any setup.
+- **Custom containers** are blocks of your datapack. ItemIO recognises them by an entity at the center of the block,
+  with the tag `itemio.container`.
 
-::::{grid} 1 1 2 2
-:gutter: 2
-```{grid-item-card}
-:link: basic_usage
-:link-type: doc
+A custom container describes its slots in a list called the **IOConfig**. For each slot, it says:
 
-📚 Basic Usage
+- if items can enter, leave, or both: the **mode**
+- through which faces of the block: the **sides** (`north`, `south`, `east`, `west`, `top`, `bottom`)
+- which items are accepted: the **filters**
 
+## Networks
+
+A **network** moves items between containers that don't touch each other. It is made of two kinds of entities:
+
+- **Cables** connect to the cables next to them. All the connected cables form one network.
+- **Servos** connect a cable to a container. An *extract* servo takes items from its container,
+  an *insert* servo puts items in its container.
+
+```mermaid
+flowchart LR
+  A[Chest] -->|extract servo| B[Cable]
+  B --- C[Cable]
+  C --- D[Cable]
+  C -->|insert servo| E[Furnace]
+  D -->|insert servo| F[Custom container]
 ```
 
-```{grid-item-card}
-:link: advanced_usage
-:link-type: doc
+ItemIO moves the items. Your datapack provides the blocks: how they look, how players place and break them.
 
-🔧 Advanced Usage
+## Function calls
 
+You can also move items yourself, without any network. The three main functions are:
+
+| Function | What it does |
+| --- | --- |
+| [`#itemio:calls/input`](../function_calls/input.md) | Inserts an item in a container |
+| [`#itemio:calls/output`](../function_calls/output.md) | Extracts an item from a container |
+| [`#itemio:calls/transfer`](../function_calls/transfer.md) | Moves items from a container to others |
+
+They work the same way with vanilla and custom containers.
+
+## Reading the examples
+
+The examples of this documentation use the syntax of [bolt](https://github.com/mcbeet/bolt), a plugin of the
+[beet](https://mcbeet.dev) toolchain. It allows commands on several lines, and functions written inside other functions:
+
+```mcfunction
+execute
+    as @e[tag=example.my_block]
+    at @s
+    run function example:my_block/tick:
+        say I am inside example:my_block/tick
 ```
 
-::::
+In a datapack written without beet, this is a one-line command and a second file:
 
+```mcfunction
+# where the example starts
+execute as @e[tag=example.my_block] at @s run function example:my_block/tick
 
----
-
-```{toctree}
-:hidden:
-basic_usage
-advanced_usage
+# data/example/function/my_block/tick.mcfunction
+say I am inside example:my_block/tick
 ```
 
+The two tutorials, [Your first container](basic_usage.md) and [Your first network](first_network.md), show both versions.
+
+## Next step
+
+[Install ItemIO](installation.md) in your datapack.

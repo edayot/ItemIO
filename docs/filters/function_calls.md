@@ -1,77 +1,70 @@
-# 🧩 Function Calls
-
-
+# Custom filters
 
 ## `#itemio:event/filter_v2`
 
-```{admonition} Disclaimer 
-:class: warning 
-This documentation is technical. Remember to not modify the input data.
-```
+Add a function to this tag to create your own filter. ItemIO calls the tag for each filter it tests.
 
-A function tag to implement custom filters. Custom ones should be namespaced.
+| | Name | Type | Description |
+| --- | --- | --- | --- |
+| Input | `itemio:io filter` | storage | The filter to test |
+| Input | `itemio:io item` | storage | The item to test |
+| Input and output | `#filter.valid_item itemio.io` | score | 1 while the item is accepted, 0 when a filter refused it |
 
-| Input Name                            | Input Type   | Input Source             | Input Objective/Path    | 
-| ---                                   | ---          | ---                      | ---                     | 
-| 'Success of the current filter'       | score        | #filter.valid_item       | itemio.io             | 
-| 'The current filter'                  | storage      | filter                   | itemio:io               |
-| 'The current item'                    | storage      | item                     | itemio:io               |
+!!! warning
+    Don't modify the two storages: the other filters read them after yours.
 
+A custom filter follows three steps:
 
-### Format :
-The function tag will be called, implement your filters like this
+1. Do nothing if the item is already refused, or if the filter doesn't have your field.
+2. Refuse the item.
+3. Accept it again if it matches.
 
-```{code-block} mcfunction
-:force:
-execute 
-    # First check if the item is already valid (filter are ANDed together)
-    if score #filter.valid_item itemio.io matches 1 
-    # Check if the filter is your custom one
-    if data storage itemio:io filter.example.custom
-    run function example:custom_filter:
-        # Set the item invalid
+Put your field in your own namespace, so it doesn't conflict with other datapacks. This example accepts the items with at least
+the tier asked by the filter:
+
+```mcfunction
+# example:filters, in the tag #itemio:event/filter_v2
+execute
+    if score #filter.valid_item itemio.io matches 1
+    if data storage itemio:io filter.example.min_tier
+    run function example:filters/min_tier:
         scoreboard players set #filter.valid_item itemio.io 0
-        # Check if the item is valid
-        # (...)
-        # If the item is valid, set it valid by doing :
-        # scoreboard players set #filter.valid_item itemio.io 1
-```
 
+        execute store result score #min_tier example.math run data get storage itemio:io filter.example.min_tier
+        execute store result score #tier example.math run data get storage itemio:io item.components."minecraft:custom_data".example.tier
 
-
-### Example :
-```{code-block} mcfunction
-:force:
-execute 
-    # First check if the item is already valid (filter are ANDed together)
-    if score #filter.valid_item itemio.io matches 1 
-    # Check if the filter as an energy tag
-    if data storage itemio:io filter.energy 
-    run function itemio:impl/filters/energy:
-        # Set the item invalid
-        scoreboard players set #filter.valid_item itemio.io 0
-        # If the item as an energy tag, it's valid
-        execute 
-            if data storage itemio:io item.components."minecraft:custom_data".energy 
+        execute
+            if score #tier example.math >= #min_tier example.math
             run scoreboard players set #filter.valid_item itemio.io 1
 ```
-It's a filter that actually exist in the library check [this](https://github.com/edayot/ItemIO/blob/master/data/itemio/functions/impl/filters/repart.mcfunction).
 
+It can now be used everywhere, alone or with other fields:
 
+```SNBT
+{
+    example: {min_tier: 2}
+}
+```
+
+The built-in filters work the same way. See
+[their source](https://github.com/edayot/ItemIO/blob/master/data/itemio/functions/impl/filters/repart.mcfunction) for more examples.
 
 ## `#itemio:calls/filters_v2`
 
-A function tag to call filters verifications. An empty filters is valid and return 1.
+Call this function to test an item yourself.
 
-| Input Name                            | Input Type   | Input Source             | Input Objective/Path    | 
-| ---                                   | ---          | ---                      | ---                     | 
-| 'The filters'                         | storage      | filters                  | itemio:io               |
-| 'The item'                            | storage      | item                     | itemio:io               |
+| | Name | Type | Description |
+| --- | --- | --- | --- |
+| Input | `itemio:io filters` | storage | The [list of filters](data_types.md#filters) |
+| Input | `itemio:io item` | storage | The item to test |
+| Output | `#filters.valid_item itemio.io` | score | 1 if the item is accepted, else 0 |
 
+```mcfunction
+data modify storage itemio:io filters set value [{id:["minecraft:dirt"]}]
+data modify storage itemio:io item set from entity @s SelectedItem
+function #itemio:calls/filters_v2
+execute if score #filters.valid_item itemio.io matches 1 run say This is dirt
+```
 
-
-
-| Output Name       | Output Type  | Output Source             | Output Objective/Path   | 
-| ---               | ---          | ---                       | ---                     | 
-| 'Success'         | score        | #filters.valid_item       | itemio.io               | 
-
+!!! note
+    The names are close: `#filter.valid_item` is the result of one filter, `#filters.valid_item` is the result of the list.

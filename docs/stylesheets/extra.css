@@ -1,0 +1,18 @@
+/* keep identifiers on one line in reference tables */
+.md-typeset table:not([class]) td:first-child,
+.md-typeset table:not([class]) th:first-child {
+  white-space: nowrap;
+}
+
+/* the examples use bolt's nested functions, which the mcfunction lexer reports as errors */
+.md-typeset .highlight .err {
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+.md-typeset .itemio-banner {
+  display: block;
+  margin: 0 auto 1.5rem;
+  width: 22rem;
+}
