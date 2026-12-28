@@ -117,6 +117,7 @@ filters/index
 networking/index
 function_calls/index
 configuration
+known_limitations
 migration/v2
 contributing
 featured
