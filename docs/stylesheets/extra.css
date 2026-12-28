@@ -16,3 +16,38 @@
   margin: 0 auto 1.5rem;
   width: 22rem;
 }
+
+/* featured datapacks: same image area on every card, tags at the bottom */
+.md-typeset .grid.cards.featured > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.md-typeset .grid.cards.featured > ul > li > * {
+  margin: 0.6rem 0.8rem 0;
+}
+
+.md-typeset .grid.cards.featured > ul > li > :first-child {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--md-code-bg-color);
+}
+
+.md-typeset .grid.cards.featured > ul > li > :first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.md-typeset .grid.cards.featured > ul > li > :first-child img.logo {
+  padding: 0 1.2rem;
+}
+
+.md-typeset .grid.cards.featured > ul > li > :last-child {
+  margin-top: auto;
+  padding: 0.6rem 0 0.8rem;
+  font-size: 0.7rem;
+}
