@@ -34,7 +34,7 @@ language = 'en'
 
 html_title = "ItemIO Documentation"
 html_theme = "furo"
-html_favicon = "assets/pack.ico"
+html_favicon = "assets/pack.svg"
 html_logo = "assets/banner_docs.png"
 
 modrinth_svg=open("assets/modrinth.svg").read()
