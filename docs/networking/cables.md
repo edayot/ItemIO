@@ -78,8 +78,12 @@ execute
             run scoreboard players get @s itemio.math
 ```
 
-The item of the cable uses this item model, which gives a model to each score. Set the component `minecraft:item_model` of the item to
-`example:cable`.
+The cable needs an item that uses the item model below, which gives a model to each score. Give it this item **before** calling
+`#itemio:calls/cables/init`, because this call already updates the model:
+
+```mcfunction
+item replace entity @s contents with minecraft:stone[minecraft:item_model="example:cable"]
+```
 
 ??? example "The item model, with the models of TechnicalUtils"
     The 64 models are in

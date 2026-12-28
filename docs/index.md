@@ -6,7 +6,7 @@
 
 - **Containers**: turn any custom block into a container that hoppers and other datapacks can use.
 - **Networks**: connect containers with cables and move items through them.
-- **Filters**: choose which items a slot, a cable or a transfer accepts.
+- **Filters**: choose which items a slot, a servo or a transfer accepts.
 - **Functions**: insert, extract and transfer items with a single function call.
 
 ItemIO is an embedded library: you ship it inside your datapack, players have nothing else to download.

@@ -24,11 +24,21 @@ Look at the entity of the container: `#!mcfunction data get entity @n[tag=itemio
 - **The mode is reversed.** `"input"` means that items enter the container.
 - **A filter refuses the item.** Remove `filters` to check.
 
-If cables work but hoppers don't, the tag `itemio.container.hopper` is missing.
+If cables work but hoppers don't:
+
+- **The tag `itemio.container.hopper` is missing.**
+- **The items are dropped on top of the hopper.** The hoppers around a custom container
+  [don't pick them up](known_limitations.md#hoppers-dont-pick-up-items-on-top-of-them). Put them in the hopper, or in a container above it.
 
 ## My servo moves nothing
 
-Look at the servo: `#!mcfunction data get entity @n[tag=itemio.servo]`
+Look at the data and the scores of the servo:
+
+```mcfunction
+data get entity @n[tag=itemio.servo]
+scoreboard players get @n[tag=itemio.servo] itemio.math
+scoreboard players get @n[tag=itemio.servo] itemio.servo.stack_limit
+```
 
 - **`itemio.servo.stack_limit` is 0.** Set it to at least 1, on extract **and** insert servos. With 0, custom containers receive nothing.
 - **The servo is not connected**: its score `itemio.math` is 0. The item frame must be in the block of the cable, and the cable

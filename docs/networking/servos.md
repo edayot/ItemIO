@@ -9,7 +9,7 @@ A servo links a network to a container. It is an item frame **in the block of a 
 2. Add the tag `itemio.servo`, and the tag of its role:
     - `itemio.servo.extract`: takes items from the container
     - `itemio.servo.insert`: puts items in the container
-3. Set its [scores](#scores).
+3. Set its two [scores](#scores).
 4. Call `#!mcfunction function #itemio:calls/servos/init` as the item frame.
 
 [Your first network](../getting_started/first_network.md) is a complete example.
@@ -25,7 +25,7 @@ Call `#!mcfunction function #itemio:calls/servos/destroy` as the item frame, the
 
 | Score | Description |
 | --- | --- |
-| `itemio.servo.stack_limit` | The maximum number of items per transfer, up to 64. |
+| `itemio.servo.stack_limit` | The maximum number of items per transfer, from 1 to 64. |
 | `itemio.servo.retry_limit` | The maximum number of transfers each time the network is processed. The servo stops at the first transfer that fails. Only used by extract servos. |
 
 The limit of both servos applies: when one allows 16 items and the other 4, a transfer moves 4 items.
@@ -82,7 +82,14 @@ execute
             run scoreboard players get #model example.math
 ```
 
-The item of the servo uses this item model. Set the component `minecraft:item_model` of the item to `example:servo`.
+The servo needs an item that uses the item model below. Give it this item **before** calling `#itemio:calls/servos/init`, because this
+call already updates the model:
+
+```mcfunction
+item replace entity @s contents with minecraft:stone[minecraft:item_model="example:servo"]
+```
+
+Summon the item frame with `Invisible:1b` to only show the model.
 
 ??? example "The item model, with the models of TechnicalUtils"
     The four models are in

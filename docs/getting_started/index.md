@@ -26,8 +26,12 @@ A **network** moves items between containers that don't touch each other. It is 
 
 <figure markdown="span">
   ![Cables from the top of a barrel to the top of a furnace, and other cables from the bottom of the furnace to a drawer](../assets/renders/concepts.png){ width="560" }
-  <figcaption markdown="span">Two networks. The first one takes the items of a barrel and puts them in the top of a furnace. The second one takes the results from the bottom of the furnace and puts them in a custom container. Models from [TechnicalUtils](https://github.com/edayot/technicalutils).</figcaption>
+  <figcaption markdown="span">Two networks. The first one takes the items of a barrel and puts them in the top of a furnace. The second one takes the results from the bottom of the furnace and puts them in a custom container, a drawer.</figcaption>
 </figure>
+
+In the images of this documentation, the cables and the servos are the ones of
+[TechnicalUtils](https://github.com/edayot/technicalutils): extract servos are green, insert servos are beige. The drawers are the ones of
+[SimpleDrawer](https://github.com/edayot/SimpleDrawer): custom containers that show their items on their front.
 
 ItemIO moves the items. Your datapack provides the blocks: how they look, how players place and break them.
 
@@ -39,7 +43,7 @@ You can also move items yourself, without any network. The three main functions 
 | --- | --- |
 | [`#itemio:calls/input`](../function_calls/input.md) | Inserts an item in a container |
 | [`#itemio:calls/output`](../function_calls/output.md) | Extracts an item from a container |
-| [`#itemio:calls/transfer`](../function_calls/transfer.md) | Moves items from a container to others |
+| [`#itemio:calls/transfer`](../function_calls/transfer.md) | Moves an item from a container to another one |
 
 They work the same way with vanilla and custom containers.
 
@@ -64,6 +68,12 @@ execute as @e[tag=example.my_block] at @s run function example:my_block/tick
 
 # data/example/function/my_block/tick.mcfunction
 say I am inside example:my_block/tick
+```
+
+The examples also use objectives like `example.math`. Create them in the load function of your datapack:
+
+```mcfunction
+scoreboard objectives add example.math dummy
 ```
 
 The two tutorials, [Your first container](basic_usage.md) and [Your first network](first_network.md), show both versions.

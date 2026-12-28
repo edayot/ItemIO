@@ -3,7 +3,7 @@
 ItemIO is used through function tags. Tags in `itemio:calls` are functions that **you call**. Tags in `itemio:event` are
 functions that **ItemIO calls**: add your own functions to them.
 
-Anything else in the namespace `itemio` is internal and can change in any version.
+The tags, scores and storages described in this documentation are stable. Anything else is internal, and can change in any version.
 
 ## Functions you call
 
@@ -15,7 +15,7 @@ Run them **at the block** of the container. The executing entity doesn't matter.
 | --- | --- |
 | [`#itemio:calls/input`](input.md) | Inserts an item in a container |
 | [`#itemio:calls/output`](output.md) | Extracts an item from a container |
-| [`#itemio:calls/transfer`](transfer.md) | Moves items from a container to others |
+| [`#itemio:calls/transfer`](transfer.md) | Moves an item from a container to another one |
 
 ### Declare blocks
 

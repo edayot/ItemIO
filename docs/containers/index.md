@@ -7,7 +7,7 @@ Vanilla containers work without any setup: [input](../function_calls/input.md), 
 
 <figure markdown="span">
   ![A furnace and three drawers linked by hoppers: raw iron above, coal on the side, iron ingots below](../assets/renders/furnace_sides.png){ width="300" }
-  <figcaption markdown="span">A furnace: the item to smelt enters from the top, the fuel from the sides, and the result leaves from the bottom.</figcaption>
+  <figcaption markdown="span">A furnace: the item to smelt enters from the top, the fuel from the sides, and the result leaves from the bottom. The drawers are custom containers.</figcaption>
 </figure>
 
 Each side gives access to the same slots as in the game. ItemIO doesn't check that the item makes sense in the slot: see
