@@ -10,8 +10,8 @@ scoreboard players operation @s itemio.servo.cooldown = #global_tick itemio.math
 scoreboard players add @s itemio.servo.stack_limit 0
 scoreboard players add @s itemio.servo.retry_limit 0
 
-execute unless score @s itemio.servo.stack_limit matches 0.. run scoreboard players set @s itemio.servo.stack_limit 1
-execute unless score @s itemio.servo.retry_limit matches 0.. run scoreboard players set @s itemio.servo.retry_limit 1
+execute unless score @s itemio.servo.stack_limit matches 1.. run scoreboard players set @s itemio.servo.stack_limit 1
+execute unless score @s itemio.servo.retry_limit matches 1.. run scoreboard players set @s itemio.servo.retry_limit 1
 
 # the block and the side of the servo
 function itemio:impl/servo/compute_target
