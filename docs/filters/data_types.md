@@ -1,31 +1,30 @@
-# 📚 Data Types
+# Data types
 
+These types are used in the whole documentation.
 
 ## Filter
-Filter are dict that are ANDed together.
-Here is the format of a filter (nothing is required) :
+
+Every field is optional. An item must match all the fields that are present.
 
 ```ts
 {
-    id: string[]
-    ctc: {id: string, from: string}[]
-    smithed: {id: string[]}
-    energy: bool
-    merge: dict
-    item_predicate: string
+    id: string[],
+    item_predicate: string,
+    ctc: {id?: string, from: string}[],
+    smithed: {id: string[]},
+    energy: any,
+    merge: object,
     minecraft: {[item_tag: string]: 1b} // deprecated, use item_predicate
 }
 ```
-See [Integrated Filters](https://edayot.github.io/ItemIO/filters/integrated_filters.html).
-Custom ones are also supported !
 
+[Built-in filters](integrated_filters.md) describes each field. Datapacks can add their own fields with
+[custom filters](function_calls.md#itemioeventfilter_v2).
 
 ## Filters
-Filters are a list of filters that are ORed together.
 
-Here is the format of a filters (nothing is required) :
+A list of filters. An item must match at least one of them. An empty list accepts every item.
 
 ```ts
 Filter[]
 ```
-

@@ -1,197 +1,144 @@
-# 📦 Containers
+# Containers
 
-Basicly, a container is an entity at the position of a block.
-To make a container compatible with IO, you need to specify a format that define what can be in a slot or not.
+## Vanilla containers
 
-ItemIO don't care about the GUI protection by player interaction, it's up to you to handle it.
+Vanilla containers work without any setup: [input](../function_calls/input.md), [output](../function_calls/output.md),
+[transfer](../function_calls/transfer.md) and [networks](../networking/index.md) can use them directly.
 
----
+<figure markdown="span">
+  ![A furnace and three drawers linked by hoppers: raw iron above, coal on the side, iron ingots below](../assets/renders/furnace_sides.png){ width="300" }
+  <figcaption markdown="span">A furnace: the item to smelt enters from the top, the fuel from the sides, and the result leaves from the bottom. The drawers are custom containers.</figcaption>
+</figure>
 
-## Place/destroy function call
+Each side gives access to the same slots as in the game. ItemIO doesn't check that the item makes sense in the slot: see
+[Known limitations](../known_limitations.md#furnaces-accept-any-item-as-fuel).
 
-Somes function call must be made when placing or destroying a container, as the container entity.
-- On place : ``function #itemio:calls/container/init``{l=mcfunction}
-- On destroy : ``function #itemio:calls/container/destroy``{l=mcfunction} (before killing the entity)
+Supported blocks: chests (double and copper chests included), barrels, shulker boxes, hoppers, droppers, dispensers, crafters,
+shelves, furnaces, smokers, blast furnaces, brewing stands, chiseled bookshelves, decorated pots and jukeboxes.
 
+## Custom containers
 
-## Config location
+A custom container is an **entity at the center of a block**. The entity holds the configuration, the block holds the items.
 
-The config of a container is stored in the ``data`` field of the entity (every entity has one), at ``data.itemio`` :
+1. Summon the entity at the center of the block. It can be a marker, an item display, an item frame or an armor stand.
+2. Add the tag `itemio.container`, and the [other tags](#tags) you need.
+3. Write the [IOConfig](#ioconfig-data-structure) in `data.itemio.ioconfig`.
+4. Call `#!mcfunction function #itemio:calls/container/init` as the entity. This step is always last.
 
-- ``data.itemio.ioconfig`` : the [IOConfig](#ioconfig-data-structure)
-- ``data.itemio.nbt_items_path`` : see [``itemio.container.nbt_items``](#itemiocontainernbt_items)
+When the block is destroyed, call `#!mcfunction function #itemio:calls/container/destroy` as the entity, then kill it.
 
-:::{admonition} Note
-:class: note
+[Your first container](../getting_started/basic_usage.md) is a complete example.
 
-All theses entity must have the ``itemio.container`` tag to be considered as a container.
-The supported entities are markers, item frames, armor stands and item displays.
-:::
-
-:::{admonition} Legacy locations (before 2.0.0)
-:class: seealso
-
-When ``data.itemio.ioconfig`` doesn't exist, the config is read from the item of the entity :
-
-- For item_frames : ``Item.components."minecraft:custom_data".itemio``
-- For armor_stands : ``equipment.head.components."minecraft:custom_data".itemio``
-- For item_display : ``item.components."minecraft:custom_data".itemio``
-
-These locations are slower to read (the entity is read twice), prefer ``data.itemio``.
-:::
+!!! note
+    ItemIO doesn't protect the GUI of the block: players can still put any item in any slot by hand.
+    Your datapack has to handle this.
 
 ## Tags
 
-Theses tags are used to specify simple behaviour of the container.
+| Tag | Effect |
+| --- | --- |
+| `itemio.container` | Required. Declares the entity as a container. |
+| `itemio.container.hopper` | Hoppers can insert and extract items, following the IOConfig. |
+| `itemio.container.nope` | Nothing can be inserted or extracted, even if the block is a vanilla container. For custom blocks that only use a container for their look. |
+| `itemio.container.not_vanilla_container` | [Leaves the hoppers around alone](#hopper-protection). Use it when the block can't exchange items with hoppers anyway. |
+| `itemio.container.hopper_protection_{offset}` | [Protects from hoppers further away](#hopper-protection). For blocks larger than one block. |
+| `itemio.container.nbt_items` | The items [are not in the block](#items-outside-of-the-block), but in an entity for example. |
+| `itemio.container.auto_handled_io` | The container [handles its items itself](#auto-handled-io). |
 
-### ``itemio.container.nope``
-If you are using a container as a custom block but without the posibility of input/output items you can add the tag.
-Nothing can be inserted or extracted, even if the block is a vanilla container.
-
-### ``itemio.container.hopper`` 
-Mark the custom container compatible with hoppers.
-
-### ``itemio.container.not_vanilla_container``
-By default, ItemIO disable all hoppers around the container, if you are not using a block with hopper capabilities, you can add this tag to disable the hopper protection.
-
-## Advanced Tags
-
-Tags here require an advanced understanding of ItemIO internal behaviour.
-
-### ``itemio.container.auto_handled_io``
-The container handles its inputs and outputs itself (see [Auto handled IO](#auto-handled-io)).
-
-### ``itemio.container.hopper_protection_{offset}`` 
-By default, ItemIO disable all hoppers around the container
-You can add theses tags to disable the hopper protection
-
-These tags are read when the container is initialised : add them before ``function #itemio:calls/container/init``.
-
-#### Example
-- ``itemio.container.hopper_protection_10`` will disable the hoppers in a 1 block shift around the container.
-- ``itemio.container.hopper_protection_1`` will disable the hoppers in a 0.1 block shift around the container.
-
-``offset`` must be between 1 and 20
-
-
-### ``itemio.container.nbt_items``
-This tag specify the stored location of the items in the container.
-(default is in the container block)
-
-The NBT path is stored in ``data.itemio.nbt_items_path``
-
-#### Example
-- ``block ~ ~ ~ Items`` is valid
-- ``entity @s data.Inventory`` is valid
-- ``entity @s data.complex_list[0]`` is not valid (it ends with a list)
-
-#### Additional tags
-- ``itemio.container.nbt_items.on_passengers`` When editing items, ItemIO will change the ``@s`` context to the passenger.
-- ``itemio.container.nbt_items.on_vehicle`` When editing items, ItemIO will change the ``@s`` context to the vehicle.
-
+ItemIO reads these tags during `#itemio:calls/container/init`, so add them before.
 
 ## IOConfig Data Structure
 
-IOConfig are dictionary that define what can be in a slot or not, they are dynamic and can be changed at any time.
+The IOConfig is the list of the slots that can be used, stored in `data.itemio.ioconfig`. A slot that is not in the list
+can't be reached. You can change the IOConfig at any time, without calling a function.
 
 ```ts
 [
     {
-        Slot: int, // required
-        mode: "input" | "output", // any other value is both
-        allowed_side:{ // required
-            north: 0b | 1b, south: 0b | 1b, east: 0b | 1b,
-            west: 0b | 1b, top: 0b | 1b, bottom: 0b | 1b
+        Slot: int,
+        mode: "input" | "output",
+        allowed_side: {
+            north: 1b, south: 1b, east: 1b,
+            west: 1b, top: 1b, bottom: 1b
         },
-        filters: Filters // optional default to []
-        // See filters section
-        max_stack_size: int // optional default to 2147483647, 
-        // Used to limit the stack size of a stackable item
+        filters: Filters,
+        max_stack_size: int
     },
-    (...)
+    // one entry per slot
 ]
 ```
 
+| Field | Required | Description |
+| --- | --- | --- |
+| `Slot` | yes | The slot of the block, starting at 0. |
+| `mode` | no | `"input"`: items can only enter. `"output"`: items can only leave. Anything else: both. |
+| `allowed_side` | yes | The faces that give access to the slot, set to `1b`. The others can be left out. |
+| `filters` | no | The [filters](../filters/index.md) of the slot. By default, every item is accepted. |
+| `max_stack_size` | no | The largest stack that can be inserted. It can lower the limit of an item, not raise it. |
+
 The slots are tried in the order of the list.
 
+!!! note "Ignored items"
+    ItemIO ignores the items with the custom data `{itemio:{gui:1b}}`. Use it for the items that decorate a GUI.
 
-:::{admonition} Full specification 
-:class: seealso
-<https://edayot.github.io/ItemIO/filters/index.html>
-:::
+## Hopper protection
 
-:::{admonition} Ignored items
-:class: seealso
-All items matching ``<item>.components."minecraft:custom_data".itemio.gui: 1b``, will be ignored by ItemIO.
-:::
+Vanilla hoppers know nothing about the IOConfig. ItemIO therefore blocks the hoppers around a custom container (and
+[hopper minecarts and activator rails](../known_limitations.md)). With the tag `itemio.container.hopper`,
+ItemIO then moves the items itself, following the IOConfig.
 
+- `itemio.container.not_vanilla_container` turns this protection off. Use it when the block is not a vanilla container:
+  hoppers have nothing to take from it.
+- `itemio.container.hopper_protection_{offset}` also protects the blocks at `offset` tenths of a block around the
+  container, on the X and Z axes. `offset` goes from 1 to 19: `itemio.container.hopper_protection_10` is for a distance of
+  1 block, `itemio.container.hopper_protection_5` for half a block.
+
+## Items outside of the block
+
+By default, ItemIO uses the items of the **block** where the container entity is. Some containers have no such block. For example,
+the items of a chest minecart are in the NBT of the minecart. To use a container like this:
+
+1. Add the tag `itemio.container.nbt_items` to the container entity. ItemIO then ignores the block.
+2. Write where the items are in `data.itemio.nbt_items_path`. It is the path of a list of items, in the same format as the items of
+   a chest:
+
+    | Path | |
+    | --- | --- |
+    | `entity @s data.Inventory` | Valid |
+    | `block ~ ~ ~ Items` | Valid |
+    | `entity @s data.complex_list[0]` | Not valid: it must not end with an index |
+
+3. If the items belong to another entity, add one of these tags. They change who `@s` is in the path:
+
+    | Tag | `@s` is |
+    | --- | --- |
+    | None of them | The container entity |
+    | `itemio.container.nbt_items.on_vehicle` | The entity that the container entity is riding |
+    | `itemio.container.nbt_items.on_passengers` | The passenger of the container entity. There must be exactly one. |
+
+[The custom chest minecart](../getting_started/advanced_usage.md) is a complete example.
 
 ## Auto handled IO
 
-With the ``itemio.container.auto_handled_io`` tag, the container stores its items itself (in a storage, in the data of an entity...),
-and ItemIO calls two function tags, executed as the container entity, at the center of the block.
+With the tag `itemio.container.auto_handled_io`, ItemIO doesn't store the items at all: it asks your datapack to add or remove
+them. Use it when the items are not a list of stacks, like a drawer that only stores a count.
 
-### ``#itemio:event/auto_handled_input``
+See [Auto handled IO](auto_handled_io.md).
 
-| Input Name                          | Input Type   | Input Source             | Input Objective/Path     |
-| ---                                 | ---          | ---                      | ---                      |
-| The item to insert                  | storage      | input                    | itemio:io                |
-| The input side                      | storage      | input_side               | itemio:io                |
+## Config location
 
-| Output Name                                             | Output Type  | Output Source            | Output Objective/Path    |
-| ---                                                     | ---          | ---                      | ---                      |
-| The count accepted by the container (0 before the call) | score        | #count_to_remove         | itemio.io                |
+ItemIO reads the configuration of a container in the `data` field of its entity:
 
-ItemIO computes everything else (``#success_input``, ``itemio:io output``), and puts the servos in cooldown when nothing is accepted.
+| Path | Content |
+| --- | --- |
+| `data.itemio.ioconfig` | The [IOConfig](#ioconfig-data-structure) |
+| `data.itemio.nbt_items_path` | Where the items are, when they [are not in the block](#items-outside-of-the-block) |
 
-```{code-block} mcfunction
-:force:
-# example:auto_handled_input (in #itemio:event/auto_handled_input)
-execute 
-    if entity @s[tag=example.my_block]
-    if data storage itemio:io input{id:"minecraft:stone"}
-    run function example:my_block/input:
-        # accepts everything
-        execute store result score #count example.math run data get storage itemio:io input.count
-        # (...) add #count stone to the container
-        scoreboard players operation #count_to_remove itemio.io = #count example.math
-```
+??? note "Locations used before 2.0.0"
+    When `data.itemio.ioconfig` doesn't exist, the configuration is read from the item of the entity:
 
-### ``#itemio:event/auto_handled_output``
+    - item frames: `Item.components."minecraft:custom_data".itemio`
+    - armor stands: `equipment.head.components."minecraft:custom_data".itemio`
+    - item displays: `item.components."minecraft:custom_data".itemio`
 
-The container offers its stacks with ``function #itemio:calls/offer``, until one is taken.
-ItemIO checks the filters, the exact item and the max count of the output call, and moves the item to its destination during a transfer.
-
-| Input Name (read only)                  | Input Type   | Input Source             | Input Objective/Path     |
-| ---                                     | ---          | ---                      | ---                      |
-| The filters of the output call          | storage      | filters                  | itemio:io                |
-| The exact item of the output call       | storage      | input                    | itemio:io                |
-| The output side                         | storage      | output_side              | itemio:io                |
-| The maximum count                       | score        | #max_output_count        | itemio.io                |
-
-`#itemio:calls/offer` :
-
-| Input Name                                            | Input Type   | Input Source             | Input Objective/Path     |
-| ---                                                   | ---          | ---                      | ---                      |
-| The offered item, with the count available            | storage      | offer                    | itemio:io                |
-
-| Output Name                                           | Output Type  | Output Source            | Output Objective/Path    |
-| ---                                                   | ---          | ---                      | ---                      |
-| Success : 1 if the item is taken, stop offering       | score        | #success_output          | itemio.io                |
-| The count to remove from the container                | score        | #count_to_remove         | itemio.io                |
-| The item taken                                        | storage      | output                   | itemio:io                |
-
-```{code-block} mcfunction
-:force:
-# example:auto_handled_output (in #itemio:event/auto_handled_output)
-execute 
-    if entity @s[tag=example.my_block]
-    run function example:my_block/output:
-        data modify storage itemio:io offer set value {id:"minecraft:stone"}
-        execute store result storage itemio:io offer.count int 1 run scoreboard players get @s example.stone_count
-        function #itemio:calls/offer
-        execute 
-            if score #success_output itemio.io matches 1 
-            run scoreboard players operation @s example.stone_count -= #count_to_remove itemio.io
-        # else, offer the next stack (...)
-```
+    This is slower, because the entity is read twice. Prefer `data.itemio`.

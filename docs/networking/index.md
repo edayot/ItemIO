@@ -1,50 +1,18 @@
-# 🔌 Networking
+# Networking
 
+A network moves items between containers through cables.
 
----
+<figure markdown="span">
+  ![Three cables linking a barrel to a furnace, with a servo on top of each container](../assets/renders/networking.png){ width="420" }
+  <figcaption markdown="span">A barrel, an extract servo (green), three cables, an insert servo and a furnace.</figcaption>
+</figure>
 
-::::{grid} 1 1 2 2
-:gutter: 2
+- A [cable](cables.md) is an entity at the center of a block. It connects to the cables of the six blocks around it.
+- A [servo](servos.md) is an item frame in the block of a cable, attached to a container.
+  It takes items from this container (*extract*) or puts items in it (*insert*).
+- A [network](network.md) is a group of connected cables, with their servos. ItemIO creates, merges and splits the networks
+  when cables are placed and destroyed.
 
-```{grid-item-card}
-:link: cables
-:link-type: doc
+ItemIO only moves the items. Your datapack handles the rest: the models, the recipes, how players place and break the blocks.
 
-🔌 Cables
-^^^
-A cable system is used to connect the different network components.
-
-
-```
-
-```{grid-item-card}
-:link: servos
-:link-type: doc
-
-🔧 Servos
-^^^
-Servos are custom block parts of a network that can input/output items from/to containers.
-
-```
-
-```{grid-item-card}
-:link: network
-:link-type: doc
-
-🌐 Network
-^^^
-
-How the network works
-```
-
-::::
-
----
-
-
-```{toctree}
-:hidden:
-cables
-servos
-network
-```
+New to networks? Start with [Your first network](../getting_started/first_network.md).

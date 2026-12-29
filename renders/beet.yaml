@@ -1,0 +1,16 @@
+# Renders the 3D images of the documentation, see docs/contributing.md
+id: itemio_docs_renders
+name: ItemIO docs renders
+minecraft: "26.3"
+
+resource_pack:
+  load: .
+
+pipeline:
+  - render_docs
+
+meta:
+  model_resolver:
+    minecraft_version: "26.3"
+    use_cache: true
+    special_rendering: true

@@ -1,44 +1,62 @@
+# Input
 
-> A function that insert an item in a container.
+`#itemio:calls/input` inserts an item in the container at the current position.
 
----
+## Inputs
 
-### Inputs
+| Name | Type | Description |
+| --- | --- | --- |
+| `itemio:io input` | storage | The item to insert: `{id, count, components}`. The count must be between 1 and 99. |
+| `itemio:io input_side` | storage | The [side](index.md#sides) the item enters from. |
 
-| Input Name                                                        | Input Type   | Input Source             | Input Objective/Path             | 
-| ---                                                               | ---          | ---                      | ---                              | 
-| The selected container                                            | Position     |                          |                                  |
-| The item to input in the container<br> `A normal item NBT`          | storage      | input                    | itemio:io                        |
-| The input side : <br>```"north", "south", "east", "west", "top", "bottom", "wireless"``` (wireless bypass the side check)                | storage      | input_side               | itemio:io                        |
+## Outputs
 
-The count of the item must be between 1 and 99 (like any item stack).
+| Name | Type | Description |
+| --- | --- | --- |
+| `#success_input itemio.io` | score | 1 if at least one item was inserted, else 0. |
+| `#count_to_remove itemio.io` | score | The number of items inserted. |
+| `itemio:io output` | storage | What is left of the item. |
 
----
+ItemIO only fills the container. Removing the items from where they come from is up to you.
 
-### Outputs
+## Example
 
-| Output Name                                       | Output Type  | Output Source            | Output Objective/Path            |
-| ---                                               | ---          | ---                      | ---                              |
-| Success of the function : <br>`1 or 0`            | score        | #success_input           | itemio.io                        | 
-| The number to remove from the input               | score        | #count_to_remove         | itemio.io                        | 
-| What's left of the input                          | storage      | output                   | itemio:io                        |
+This function inserts the item held by a player in the container below them, then removes what was inserted from their hand:
 
-To apply an input from the source (a player, a container ect) you can use this item modifier :
+```mcfunction
+# example:insert_hand, executed as and at the player
+execute
+    if items entity @s weapon.mainhand *
+    run function example:insert_hand/run:
+        data modify storage itemio:io input set from entity @s SelectedItem
+        data modify storage itemio:io input_side set value "top"
+        execute positioned ~ ~-1 ~ run function #itemio:calls/input
 
-```json
-  [
-    {
-        "function": "minecraft:set_count",
-        "count": {
-            "type": "minecraft:score",
-            "target": {
-                "type": "minecraft:fixed",
-                "name": "#count_to_remove"
-            },
-            "score": "itemio.io",
-            "scale": -1
+        execute
+            if score #success_input itemio.io matches 1
+            run item modify entity @s weapon.mainhand example:remove_inserted
+```
+
+The item modifier removes `#count_to_remove` items from the stack:
+
+```json title="data/example/item_modifier/remove_inserted.json"
+{
+  "type": "minecraft:set_count",
+  "count": {
+    "type": "minecraft:mul",
+    "inputs": [
+      -1,
+      {
+        "type": "minecraft:score",
+        "target": {
+          "type": "minecraft:fixed",
+          "name": "#count_to_remove"
         },
-        "add": true
-    }
-]
+        "score": "itemio.io",
+        "fallback": 0
+      }
+    ]
+  },
+  "add": true
+}
 ```

@@ -1,135 +1,40 @@
+# ItemIO
 
-![itemio](assets/banner.png){.bg-warning w=300px align=center}
+![ItemIO](assets/banner.png){ .itemio-banner }
 
+**ItemIO** is a Minecraft datapack library that moves items between containers, vanilla or custom.
 
-The all in one library to handle item transportation / container declaration in datapacks.
+- **Containers**: turn any custom block into a container that hoppers and other datapacks can use.
+- **Networks**: connect containers with cables and move items through them.
+- **Filters**: choose which items a slot, a servo or a transfer accepts.
+- **Functions**: insert, extract and transfer items with a single function call.
 
-* A cable system, to transport items between locations
-* An entity based container declaration
-* A filter system, that can be added to any slots
----
+ItemIO is an embedded library: you ship it inside your datapack, players have nothing else to download.
+It supports Minecraft 26.3, 26.4 and 26.4.1.
 
+## Where to start
 
-::::{grid} 1 1 2 2
-:gutter: 2
-```{grid-item-card}
-:link: getting_started/index
-:link-type: doc
+<div class="grid cards" markdown>
 
-🚀 Getting Started
-^^^
+- **[Getting started](getting_started/index.md)** - learn the vocabulary, install ItemIO and place a first container.
+- **[Containers](containers/index.md)** - make a custom block compatible with hoppers and cables.
+- **[Networking](networking/index.md)** - build cables and servos.
+- **[Function reference](function_calls/index.md)** - every function tag you can call or listen to.
+- **[Troubleshooting](troubleshooting.md)** - find out why items don't move.
+- **[Migrating to 2.0.0](migration/v2.md)** - update a datapack made for ItemIO 1.x.
 
-How to install and use ItemIO.
-```
+</div>
 
-```{grid-item-card}
-:link: containers/index
-:link-type: doc
+## In action
 
-📦 Containers
-^^^
+<div class="grid" markdown>
 
-How to declare custom blocks as containers.
+<video controls preload="metadata" width="100%" src="assets/full_input_compress.mp4" title="Items inserted in containers"></video>
 
-```
+<video controls preload="metadata" width="100%" src="assets/reverse_compress.mp4" title="Items moved through a network"></video>
 
-```{grid-item-card}
-:link: filters/index
-:link-type: doc
+<video controls preload="metadata" width="100%" src="assets/filter_compress.mp4" title="Items sorted by filters"></video>
 
-🔧 Filters
-^^^
+</div>
 
-How to use filters & add custom ones.
-
-```
-
-```{grid-item-card}
-:link: networking/index
-:link-type: doc
-
-🔌 Networking
-^^^
-
-The ItemIO networking system.
-
-```
-
-```{grid-item-card}
-:link: function_calls/index
-:link-type: doc
-
-🧩 Function Calls
-
-^^^
-The documentation of the function calls
-
-```
-
-```{grid-item-card}
-:link: migration/v2
-:link-type: doc
-
-⬆️ Migrating to 2.0.0
-^^^
-
-The breaking changes of ItemIO 2.0.0.
-
-```
-
-
-
-::::
-
-
-
-
-
-## The datapack in action
-
-
-::::::{grid} 1 1 1 1
-:gutter: 2
-
-:::{grid-item-card}
-<video controls src="https://github.com/edayot/ItemIO/blob/master/docs/assets/reverse_compress.mp4?raw=true" title="" width="100%"></video>
-:::
-
-
-:::{grid-item-card}
-<video controls src="https://github.com/edayot/ItemIO/blob/master/docs/assets/full_input_compress.mp4?raw=true" title="" width="100%"></video>
-:::
-:::{grid-item-card}
-<video controls src="https://github.com/edayot/ItemIO/blob/master/docs/assets/filter_compress.mp4?raw=true" title="" width="100%"></video>
-:::
-
-::::::
-
-
-
-
-
-```{toctree}
-:hidden:
-getting_started/index
-containers/index
-filters/index
-networking/index
-function_calls/index
-configuration
-known_limitations
-migration/v2
-contributing
-featured
-changelog
-```
-
-```{toctree}
-:caption: Project links
-:hidden:
-Github <https://github.com/edayot/ItemIO>
-Smithed <https://smithed.net/packs/nhwFD5kibnbGXAlNhZan>
-Modrinth <https://modrinth.com/datapack/itemio>
-```
-
-
+ItemIO moves the items. The cables and the servos of these videos are added by a datapack that uses it.

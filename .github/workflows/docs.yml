@@ -1,0 +1,58 @@
+name: Docs
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # also started by release.yml, to publish the new changelog
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --only-group docs
+      # --strict: a broken link is an error
+      - run: uv run --no-sync zensical build --clean --strict
+      # GitHub Pages must not process the files with Jekyll
+      - run: touch site/.nojekyll
+      # Published by the job below, or by docs-preview.yml for a pull request
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs
+          path: site/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: docs-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs
+          path: site
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          branch: gh-pages
+          folder: site
+          # Keep the previews of the open pull requests
+          clean-exclude: pr-preview
+          # Rebase instead of overwriting a preview deployed at the same time
+          force: false
+          attempt-limit: 5

@@ -1,138 +1,132 @@
-# 💻 Integrated Filters
+# Built-in filters
 
+Each section describes one field of a filter. To combine several fields, see
+[How they combine](index.md#how-they-combine).
+
+| Field | Accepts |
+| --- | --- |
+| [`id`](#minecraft-id) | Items with one of these ids |
+| [`item_predicate`](#items-predicate) | Items that match a predicate, or an item tag |
+| [`ctc`](#ctc-common-traits-convention) | Custom items identified by the Common Traits Convention |
+| [`smithed`](#smithed-id-smithed-convention) | Custom items identified by the Smithed convention |
+| [`energy`](#energy) | Items that store energy |
+| [`merge`](#merge-filter) | Items that contain some data |
+| [`minecraft`](#minecraft-tags) | Items of a tag (deprecated) |
 
 ## Minecraft ID
-A filter that check if the item is a minecraft item.
 
-### Example :
+Accepts the items with one of the ids of the list.
+
 ```SNBT
 {
     id: ["minecraft:crafting_table", "minecraft:barrel", "minecraft:iron_nugget"]
 }
 ```
-This filter will check if the item is a crafting table or a barrel or an iron nugget.
+
+Custom items share the id of the vanilla item they are based on. Use another filter to recognise them.
+
+## Items predicate
+
+Accepts the items that match a predicate, written like in the command `execute if items`.
+This is the most flexible filter.
+
+```SNBT
+{
+    item_predicate: "#minecraft:bookshelf_books"
+}
+```
+
+Some useful predicates:
+
+| Predicate | Accepts |
+| --- | --- |
+| `#minecraft:bookshelf_books` | Every item of a tag |
+| `*[minecraft:enchantments~[{}]]` | Any enchanted item |
+| `minecraft:potion[minecraft:potion_contents={potion:"minecraft:water"}]` | Water bottles |
+| `*[minecraft:custom_data~{example:{my_item:1b}}]` | Items with this custom data |
+
+!!! warning "Don't write `*[minecraft:enchantments]`"
+    Every item has this component, even without any enchantment, so this predicate accepts everything.
+
+## CTC (Common Traits Convention)
+
+Accepts the custom items with one of these `ctc` ids and sources, stored in their custom data.
+
+```SNBT
+{
+    ctc: [
+        {id: "drawer", from: "airdox_:simpledrawer"},
+        {id: "new_drawer", from: "airdox_:simpledrawer"}
+    ]
+}
+```
+
+This filter accepts the two kinds of drawers of [SimpleDrawer](https://github.com/edayot/SimpleDrawer).
+
+An entry without `id` accepts every item of the source:
+
+```SNBT
+{
+    ctc: [
+        {from: "airdox_:simpledrawer"}
+    ]
+}
+```
+
+## Smithed ID (Smithed Convention)
+
+Accepts the custom items with one of these ids in `smithed.id`, in their custom data.
+
+```SNBT
+{
+    smithed: {
+        id: ["example:copper_wrench", "example:iron_wrench"]
+    }
+}
+```
 
 ## Energy
-A filter that check if the item is an energy item. 
 
-The way to define an energy item if documented in the [DatapackEnergy](https://github.com/ICY105/DatapackEnergy#nbt-format)
+Accepts the items that store energy, as defined by
+[DatapackEnergy](https://github.com/ICY105/DatapackEnergy#nbt-format).
 
-### Example :
 ```SNBT
 {
     energy: 1b
 }
 ```
 
-## CTC (Common Traits Convention)
-A filter that check if the item as a CTC.
-
-### Example :
-```SNBT
-{
-    ctc: [
-        {id:"drawer",from:"airdox_:simpledrawer"},
-        {id:"new_drawer",from:"airdox_:simpledrawer"},
-    ]
-}
-```
-Here it will check if the item is a drawer from [SimpleDrawer](https://githuc.com/edayot/SimpleDrawer) (the legacy and 1.20 one).
-
-An entry without ``id`` matches every item of its source :
-```SNBT
-{
-    ctc: [
-        {from:"airdox_:simpledrawer"},
-    ]
-}
-```
-Here it will check if the item is any item from SimpleDrawer.
-
-## Smithed ID (Smithed Convention)
-
-A filter that check if the item as smithed id.
-
-### Format :
-```ts
-{
-    smithed:{
-        id: string[],
-    }
-}
-```
-Theses are part from smithed convention ID, the filter will match any of the ids.
-
+Only the presence of the field matters: `energy: 0b` does the same thing. Remove the field to accept other items.
 
 ## Merge Filter
-A filter that make a copy of the item, merge it with the filter and compare it with the original item.
 
-### Format :
-```ts
-{
-    merge: dict,
-}
-```
+Accepts the items that already contain this data. ItemIO merges the data into a copy of the item, and accepts the item if
+nothing changed.
 
-### Example :
 ```SNBT
 {
     merge: {
-        components: {"minecraft:custom_data": {energy: {}}}
+        components: {"minecraft:custom_data": {example: {tier: 2}}}
     }
 }
 ```
-This filter will check if the item as an energy custom data. 
 
-```{admonition} Note 
-:class: note
-This filter will not work with list, in the merge process there are replaced.
-```
+!!! warning "Lists must be identical"
+    A merge replaces lists instead of combining them. If the data contains a list, the item must have exactly the same one.
 
 ## Minecraft Tags
 
-:::{admonition} Deprecated
-:class: warning
-This filter is slow (every tag of the game is tested), use an [item predicate](#items-predicate) instead :
-``{item_predicate: "#minecraft:bookshelf_books"}``
-:::
+!!! warning "Deprecated"
+    This filter is slow, because it tests every item tag of the game. Use an [item predicate](#items-predicate) instead:
+    `{item_predicate: "#minecraft:bookshelf_books"}`
 
-All the minecraft tags are available as filters.
+Accepts the items of a tag. The [list of the tags](https://github.com/misode/mcmeta/tree/registries/tag/item) is available
+on GitHub.
 
-The full list is available [here](https://github.com/misode/mcmeta/tree/registries/tag/item)
-
-### Example :
 ```SNBT
 {
-    minecraft:{
+    minecraft: {
         bookshelf_books: 1b
     }
-}
-```
-
-
-This filter will check if the item is a book that can be placed in a chiseled bookshelf.
-
-
-
-## Items predicate
-
-A filter that check if the item match a predicate.
-
-### Format :
-```ts
-{
-    item_predicate: string,
-}
-```
-
-In implementation, this use this command :
-```mcfunction
-execute if items entity @s contents <item_predicate> run ...
-```
-
-### Example :
-```SNBT
-{
-    item_predicate: "#minecraft:bookshelf_books"
 }
 ```

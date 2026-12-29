@@ -1,72 +1,50 @@
+# Featured datapacks
 
+These datapacks use ItemIO in a way that is worth a look.
 
+<div class="grid cards featured" markdown>
 
-# ⭐ Featured Datapacks
+- ![SimpleDrawer](https://edayot.github.io/SimpleDrawer/_images/logo.png){ .logo }
 
-Featured datapacks are datapacks that uses ItemIO in a way that is worth mentioning.
+    **[SimpleDrawer](https://github.com/edayot/SimpleDrawer)**
 
-If you think your datapack should be featured, feel free to open a PR & edit [this file](https://github.com/edayot/ItemIO/blob/master/docs/featured.md).
+    Adds drawers to Minecraft.
 
----
+    📦 Custom containers · 🧩 Auto handled IO
 
+- ![SimplEnergy](https://raw.githubusercontent.com/Stoupy51/SimplEnergy/refs/heads/main/assets/showcase/primary.png)
 
+    **[SimplEnergy](https://github.com/Stoupy51/SimplEnergy)**
 
-::::{grid} 1 1 2 2
-:gutter: 2
+    Adds simple energy mechanics to a survival world.
 
-```{grid-item-card}
-:link: https://github.com/edayot/SimpleDrawer
-:link-type: github
+    📦 Custom containers · 🔌 Networks
 
-![logo](https://edayot.github.io/SimpleDrawer/_images/logo.png)
-^^^
-A simple datapack that adds a drawers to minecraft.
+</div>
 
-Features : 📦 🧩
+## Add your datapack
 
+Open a pull request that adds an entry at the end of the list in
+[this file](https://github.com/edayot/ItemIO/blob/master/docs/featured.md). The pull request gets a preview of the page.
+
+```md title="Template"
+- ![<name>](<image link>)
+
+    **[<name>](<link>)**
+
+    <short description>
+
+    <tags, separated by " · ">
 ```
 
-```{grid-item-card}
-:link: https://github.com/Stoupy51/SimplEnergy
-:link-type: github
+The image must be hosted in your project. Use a 16:9 screenshot, or a logo with a transparent background. For a logo, add
+`{ .logo }` right after the image, to keep a margin around it.
 
-![logo](https://raw.githubusercontent.com/Stoupy51/SimplEnergy/refs/heads/main/assets/showcase/primary.png)
-^^^
-SimplEnergy is a simple Energy Datapack created to add simples energy mechanics in your survival world.
+Use the tags that apply:
 
-Features : 📦 🔌
-
-```
-
-::::
-
-
----
-## Emoji tags
-| Emoji | Description |
+| Tag | The datapack uses |
 | --- | --- |
-| 📦 | Custom containers are uses in the datapack |
-| 🔌 | Networking is implemented in the datapack |
-| 🔧 | Filters are used in the datapack |
-| 🧩 | Auto handling IO is implemented in the datapack |
-
-
-`````{dropdown} Template
-
-This is the template for featured datapacks. Please add your datapack at the end of the list.
-
-````
-```{grid-item-card}
-:link: <git link>
-:link-type: github
-
-![logo](<image link, should be small with a transparent font, & hosted on the git project>)
-^^^
-<Small description>
-
-Features : <list of emoji tags>
-
-```
-````
-
----
+| 📦 Custom containers | [Containers](containers/index.md) of its own |
+| 🔌 Networks | [Cables and servos](networking/index.md) |
+| 🔧 Filters | [Filters](filters/index.md) on slots, cables or servos |
+| 🧩 Auto handled IO | [Its own way to store items](containers/auto_handled_io.md) |
