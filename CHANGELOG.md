@@ -2,6 +2,21 @@
 
 
 
+## v2.0.2 (2026-12-29)
+
+### Bug fixes
+
+* fix: the stack_limit and the retry_limit of a servo default to 1
+
+They defaulted to 0, so a servo without a stack_limit moved nothing to custom containers. ([`fa00453`](https://github.com/edayot/ItemIO/commit/fa004533c5a66bccb8f8ec038375c28cc12f36ad))
+
+### Documentation
+
+* docs: migrate to Zensical, with a preview for each pull request (#36)
+
+The documentation is built with Zensical on each pull request, with a temporary preview, and its pages are rewritten. ([`fa00453`](https://github.com/edayot/ItemIO/commit/fa004533c5a66bccb8f8ec038375c28cc12f36ad))
+
+
 ## v2.0.1 (2026-12-28)
 
 ### Documentation
